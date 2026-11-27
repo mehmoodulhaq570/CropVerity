@@ -18,7 +18,7 @@ import zipfile
 import geopandas as gpd
 import pandas as pd
 
-from src.config import PROCESSED, RAW, REPO
+from src.config import PROCESSED, RAW, REPO, have
 
 URL = ("https://data.humdata.org/dataset/a64d1ff2-7158-48c7-887d-6af69ce21906/resource/"
        "d2752403-3c34-4e03-8b4e-3e55500ded10/download/pak_admin_boundaries.shp.zip")
@@ -29,6 +29,9 @@ OUT = PROCESSED / "punjab_districts_36.gpkg"
 
 def main() -> None:
     RAWDIR.mkdir(parents=True, exist_ok=True)
+    if have(ZIP) and not ZIP.exists():
+        print(f"skip   {ZIP.name} (in remote copy)")
+        return
     if not ZIP.exists():
         # curl: same reason as wheat_yield.py (Windows certificate store).
         subprocess.run(["curl", "-fsSL", "-m", "600", "-o", str(ZIP), URL], check=True)

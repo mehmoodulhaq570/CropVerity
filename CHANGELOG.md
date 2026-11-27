@@ -11,4 +11,5 @@
 - Punjab district boundaries, 36 districts, from OCHA/WFP (`data/processed/punjab_districts_36.gpkg`).
 - Cropland fraction grid at about 250 m from ESA WorldCover 2021 (`data/processed/cropland_frac_250m.tif`).
 - MODIS NDVI download script using NASA AppEEARS (`src/download/ndvi_appeears.py`).
-- CHIRPS daily rainfall and ERA5-Land daily temperature download scripts.
+- CHIRPS daily rainfall and ERA5-Land hourly temperature download scripts.
+- Cloud download job (GitHub Actions, hourly) that copies all raw data to Google Drive and skips files already there.

@@ -15,7 +15,7 @@ import geopandas as gpd
 import requests
 import shapely
 
-from src.config import PROCESSED, RAW
+from src.config import PROCESSED, RAW, have
 
 BASE = "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map"
 TOKEN = "https://planetarycomputer.microsoft.com/api/sas/v1/token/ai4edataeuwest/esa-worldcover"
@@ -59,7 +59,7 @@ def main() -> None:
     token = requests.get(TOKEN, timeout=60).json()["token"]
     for t in tiles():
         path = OUT / f"ESA_WorldCover_10m_2021_v200_{t}_Map.tif"
-        if path.exists():
+        if have(path):
             print(f"skip   {path.name}")
             continue
         part = path.with_suffix(".part")

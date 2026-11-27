@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import urllib.request
 
-from src.config import RAW
+from src.config import RAW, have
 
 OUT = RAW / "wheat_yield"
 
@@ -53,7 +53,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, url in SOURCES.items():
         path = OUT / name
-        if path.exists():
+        if have(path):
             print(f"skip   {name}")
             continue
         try:

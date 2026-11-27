@@ -1,0 +1,10 @@
+# Packages needed by src/download only (used by the cloud download job).
+pandas
+numpy
+geopandas
+shapely
+requests
+xarray
+scipy
+netCDF4
+cdsapi

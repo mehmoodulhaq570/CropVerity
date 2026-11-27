@@ -1,0 +1,97 @@
+# Download all raw data on GitHub's servers and copy it to Google Drive.
+# Runs every hour until everything is in Drive; finished files are skipped
+# (listed from Drive into data/raw/.remote_manifest.json at the start).
+# Secrets: EARTHDATA_USER, EARTHDATA_PASSWORD, CDSAPI_KEY, RCLONE_CONFIG.
+name: download-data
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: download-data
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      REMOTE: gdrive:crop-yield-data
+      EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+      EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
+      CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+      APPEEARS_TASK_ID: b04e22db-9882-4601-a98e-86a65af44932
+      MAX_MINUTES: "150"
+      SYNC_UP: >-
+        rclone copy data/raw gdrive:crop-yield-data/raw
+        --exclude .remote_manifest.json --exclude "*.part" --exclude "*.raw.nc"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-download.txt
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq rclone p7zip-full
+          sudo apt-get install -y -qq p7zip-rar || echo "p7zip-rar not available; RAR files kept unextracted"
+          pip install -q -r requirements-download.txt
+
+      - name: Connect Google Drive and list what is already there
+        run: |
+          mkdir -p ~/.config/rclone data/raw
+          printf '%s\n' "${{ secrets.RCLONE_CONFIG }}" > ~/.config/rclone/rclone.conf
+          rclone lsjson -R --files-only "$REMOTE/raw" > data/raw/.remote_manifest.json 2>/dev/null \
+            || echo "[]" > data/raw/.remote_manifest.json
+          rclone copy "$REMOTE/raw" data/raw --include "*.json"
+          python -c "import json; d=json.load(open('data/raw/.remote_manifest.json')); print(len(d), 'files,', round(sum(e['Size'] for e in d)/2**30, 2), 'GB already in Drive')"
+
+      - name: Wheat yield sources
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -m src.download.wheat_yield
+      - name: Upload
+        if: always()
+        run: $SYNC_UP
+
+      - name: Boundaries
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python -m src.download.boundaries
+      - name: CHIRPS rainfall
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python -m src.download.chirps
+      - name: WorldCover cropland
+        continue-on-error: true
+        timeout-minutes: 60
+        run: python -m src.download.worldcover
+      - name: Upload
+        if: always()
+        run: $SYNC_UP
+
+      - name: MODIS NDVI (downloads once NASA has finished the task)
+        continue-on-error: true
+        timeout-minutes: 120
+        run: python -u -m src.download.ndvi_appeears cloud
+      - name: Upload
+        if: always()
+        run: $SYNC_UP
+
+      - name: ERA5-Land temperature
+        continue-on-error: true
+        timeout-minutes: 160
+        run: python -u -m src.download.era5_land
+      - name: Upload
+        if: always()
+        run: $SYNC_UP
+
+      - name: Summary
+        if: always()
+        run: rclone size "$REMOTE/raw"
