@@ -1,0 +1,14 @@
+# Changelog
+
+## [Unreleased]
+- Project structure, README, plan and MIT licence.
+- Raw data now stored in `data/raw/` by default. Set `CROP_DATA_DIR` to change it.
+- Download script: curl fallback now fails on HTTP errors instead of saving an error page.
+- Extract district wheat area, production and yield from the CRS 2022-25 PDF.
+- Extract district wheat tables from Punjab Agriculture Statistics 2022-2025.
+- District name mapping to 36 fixed districts (`data/district_mapping.csv`).
+- District x year wheat yield table, 2008-2025 (`data/processed/wheat_yield_district_year.csv`).
+- Punjab district boundaries, 36 districts, from OCHA/WFP (`data/processed/punjab_districts_36.gpkg`).
+- Cropland fraction grid at about 250 m from ESA WorldCover 2021 (`data/processed/cropland_frac_250m.tif`).
+- MODIS NDVI download script using NASA AppEEARS (`src/download/ndvi_appeears.py`).
+- CHIRPS daily rainfall and ERA5-Land daily temperature download scripts.
