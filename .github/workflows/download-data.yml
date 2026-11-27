@@ -44,9 +44,11 @@ jobs:
           pip install -q -r requirements-download.txt
 
       - name: Connect Google Drive and list what is already there
+        env:
+          RCLONE_CONFIG_TEXT: ${{ secrets.RCLONE_CONFIG }}
         run: |
           mkdir -p ~/.config/rclone data/raw
-          printf '%s\n' "${{ secrets.RCLONE_CONFIG }}" > ~/.config/rclone/rclone.conf
+          printf '%s\n' "$RCLONE_CONFIG_TEXT" > ~/.config/rclone/rclone.conf
           rclone lsjson -R --files-only "$REMOTE/raw" > data/raw/.remote_manifest.json 2>/dev/null \
             || echo "[]" > data/raw/.remote_manifest.json
           rclone copy "$REMOTE/raw" data/raw --include "*.json"
