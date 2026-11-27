@@ -1,0 +1,60 @@
+raw_name,district,note
+Bahawalnagar,Bahawalnagar,
+Bahawalpur,Bahawalpur,
+Rahim Yar Khan,Rahim Yar Khan,
+D.G.Khan,D.G.Khan,
+Layyah,Layyah,
+Muzaffargarh,Muzaffargarh,
+Rajanpur,Rajanpur,
+Faisalabad,Faisalabad,
+Chiniot,Chiniot,
+Jhang,Jhang,
+T.T.Singh,T.T.Singh,
+Gujranwala,Gujranwala,
+Gujrat,Gujrat,
+Hafizabad,Hafizabad,
+Mandi Baha-ud-Din,Mandi Baha-ud-Din,
+Narowal,Narowal,
+Sialkot,Sialkot,
+Kasur,Kasur,
+Lahore,Lahore,
+Nankana Sahib,Nankana Sahib,
+Sheikhupura,Sheikhupura,
+Khanewal,Khanewal,
+Lodhran,Lodhran,
+Multan,Multan,
+Vehari,Vehari,
+Attock,Attock,
+Chakwal,Chakwal,
+Jhelum,Jhelum,
+Rawalpindi,Rawalpindi,
+Sahiwal,Sahiwal,
+Okara,Okara,
+Pakpattan,Pakpattan,
+Bhakkar,Bhakkar,
+Khushab,Khushab,
+Mianwali,Mianwali,
+Sargodha,Sargodha,
+Cahkwal,Chakwal,spelling
+Jehlum,Jhelum,spelling
+D.G. Khan,D.G.Khan,spelling
+D.G.khan,D.G.Khan,spelling
+M.B.Din,Mandi Baha-ud-Din,spelling
+Muzzafargargh,Muzaffargarh,spelling
+Nankana Sb,Nankana Sahib,spelling
+R.Y. Khan,Rahim Yar Khan,spelling
+R.Y.Khan,Rahim Yar Khan,spelling
+Rajan Pur,Rajanpur,spelling
+T.T. Singh,T.T.Singh,spelling
+Murree,Rawalpindi,"new district, merged into parent"
+Muree,Rawalpindi,"new district, merged into parent"
+Talagang,Chakwal,"new district, merged into parent"
+Talagand,Chakwal,"new district, merged into parent"
+Wazirabad,Gujranwala,"new district, merged into parent"
+Kot Addu,Muzaffargarh,"new district, merged into parent"
+Taunsa,D.G.Khan,"new district, merged into parent"
+Islamabad,,"not in Punjab, dropped"
+Dera Ghazi Khan,D.G.Khan,spelling (OCHA)
+Leiah,Layyah,spelling (OCHA)
+Mandi Bahauddin,Mandi Baha-ud-Din,spelling (OCHA)
+Toba Tek Singh,T.T.Singh,spelling (OCHA)
