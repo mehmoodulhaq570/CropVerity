@@ -16,3 +16,4 @@
 - Weather features (Nov-Mar rain, longest dry spell, March heat) and NDVI features per district, over cropland only.
 - Model table that joins yield, weather and NDVI features (`data/processed/model_table.csv`).
 - Cloud build job that makes the model table once all data is in Drive, commits it and stops the hourly downloads.
+- README updated: current status, how to run locally and in the cloud, data sources with licences.
