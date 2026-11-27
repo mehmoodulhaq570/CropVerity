@@ -1,0 +1,13 @@
+pandas
+numpy
+geopandas
+cdsapi
+xarray
+rioxarray
+rasterio
+pdfplumber
+scikit-learn
+xgboost
+mapie
+matplotlib
+jupyter

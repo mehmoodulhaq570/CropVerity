@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# small outputs needed to use the repo without re-downloading
+!data/processed/wheat_yield_district_year.csv
+!data/processed/punjab_districts_36.gpkg
+!data/processed/cropland_frac_250m.tif
+!data/processed/district_cropland_ha.csv
+.env
+.claude/settings.local.json
