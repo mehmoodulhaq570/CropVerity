@@ -11,5 +11,11 @@ data/processed/*
 !data/processed/punjab_districts_36.gpkg
 !data/processed/cropland_frac_250m.tif
 !data/processed/district_cropland_ha.csv
+# built by the build-features workflow
+!data/processed/weather_district_season.csv
+!data/processed/ndvi_district_season.csv
+!data/processed/ndvi_district_composite.csv
+!data/processed/model_table.csv
+!data/processed/model_table.meta.json
 .env
 .claude/settings.local.json

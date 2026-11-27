@@ -108,6 +108,8 @@ def download() -> None:
             raise RuntimeError(f"failed: {path.name}")
         if i % 25 == 0:
             print(f"  {i}/{len(files)}", flush=True)
+    # Marker for the build-features workflow: every bundle file is present.
+    (OUT / "download_complete.json").write_text(json.dumps({"task_id": tid, "files": len(files)}))
     print("download complete")
 
 

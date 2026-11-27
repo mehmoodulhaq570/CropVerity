@@ -1,4 +1,4 @@
-# Packages needed by src/download only (used by the cloud download job).
+# Packages for the cloud jobs (src/download and src/features).
 pandas
 numpy
 geopandas
@@ -8,3 +8,4 @@ xarray
 scipy
 netCDF4
 cdsapi
+rasterio

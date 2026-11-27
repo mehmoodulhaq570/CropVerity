@@ -13,3 +13,6 @@
 - MODIS NDVI download script using NASA AppEEARS (`src/download/ndvi_appeears.py`).
 - CHIRPS daily rainfall and ERA5-Land hourly temperature download scripts.
 - Cloud download job (GitHub Actions, hourly) that copies all raw data to Google Drive and skips files already there.
+- Weather features (Nov-Mar rain, longest dry spell, March heat) and NDVI features per district, over cropland only.
+- Model table that joins yield, weather and NDVI features (`data/processed/model_table.csv`).
+- Cloud build job that makes the model table once all data is in Drive, commits it and stops the hourly downloads.
