@@ -88,6 +88,7 @@ def download() -> None:
     files = requests.get(f"{API}/bundle/{tid}", headers=head, timeout=120).json()["files"]
     tifs = [f for f in files if f["file_name"].endswith(".tif")]
     print(f"{len(files)} files, {len(tifs)} GeoTIFFs, {sum(f['file_size'] for f in files) / 2**30:.2f} GB")
+    OUT.mkdir(parents=True, exist_ok=True)
     for i, f in enumerate(files, 1):
         path = OUT / Path(f["file_name"]).name
         if have(path, f["file_size"]):
