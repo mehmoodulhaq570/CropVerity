@@ -17,3 +17,8 @@
 - Model table that joins yield, weather and NDVI features (`data/processed/model_table.csv`).
 - Cloud build job that makes the model table once all data is in Drive, commits it and stops the hourly downloads.
 - README updated: current status, how to run locally and in the cloud, data sources with licences.
+- Fix: cloud NDVI download failed because its output folder did not exist.
+- Models with leave-one-year-out testing: trend reference, linear, random forest, XGBoost (`src/models/train.py`).
+- 80% conformal ranges around XGBoost, error and coverage for normal years against 2022, two charts.
+- Synthetic test table for the model code (`src/models/synthetic.py`).
+- `DATA.md`: all data sources, model features and data notes in one place.
