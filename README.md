@@ -72,6 +72,8 @@ Repository secrets: `EARTHDATA_USER`, `EARTHDATA_PASSWORD`, `CDSAPI_KEY`, and `R
 
 ## Data sources
 
+Full details (time steps, years, features, data notes): [DATA.md](DATA.md).
+
 | Data | Source | Licence |
 |---|---|---|
 | Wheat area and production | Pakistan Bureau of Statistics (2008–2020), Punjab Agriculture Statistics (2021–2025), Crop Reporting Service Punjab (cross-check) | public statistics |
