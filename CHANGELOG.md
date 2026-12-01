@@ -22,3 +22,6 @@
 - 80% conformal ranges around XGBoost, error and coverage for normal years against 2022, two charts.
 - Synthetic test table for the model code (`src/models/synthetic.py`).
 - `DATA.md`: all data sources, model features and data notes in one place.
+- README results section: error table, range coverage, why 2019 failed, and the 2021 data source caveat.
+- Failure chart: error and range coverage by year (`results/failure_by_year.png`, `src/models/report.py`).
+- Removed the empty `notebooks/` folder.
