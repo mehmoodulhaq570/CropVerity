@@ -31,7 +31,7 @@ Weather and satellite data barely improve on the district trend. This matches ea
 
 XGBoost gets an 80% range from cross-conformal prediction by year. Overall, 79% of true yields fall inside their range, and a range is about ±21% wide. So the ranges are honest on average, but not in every year.
 
-![Error and range coverage by year](results/failure_by_year.png)
+![Error and range coverage by year](results/01_baseline_loyo/failure_by_year.png)
 
 ### Where it fails
 
@@ -67,7 +67,7 @@ By district, most forecasts are within ±5% of 2025. The rain-fed north (Rawalpi
 
 **Unusual-season check.** Two inputs were higher than in any season since 2008: the February–March mean temperature (20.5 °C, old high 20.4 °C) and January NDVI (the crop was green early). A warm February and March can stress wheat during grain filling. So 2026 is partly outside the training range, which is the warning sign seen in 2019.
 
-Files: `results/forecast_2026.csv` (per district), `results/forecast_2026_season.csv` (inputs against past seasons), `results/forecast_2026.meta.json`.
+Files in `results/01_baseline_loyo/`: `forecast_2026.csv` (per district), `forecast_2026_season.csv` (inputs against past seasons), `forecast_2026.meta.json`.
 
 ## Structure
 
@@ -80,7 +80,7 @@ src/process/                wheat yield table, cropland mask
 src/features/               weather and NDVI features, model table
 src/models/                 models, ranges, charts
 .github/workflows/          cloud download and build jobs
-results/                    predictions, metrics and charts
+results/                    one folder per run (see results/README.md)
 ```
 
 ## Setup
@@ -117,7 +117,8 @@ python -m src.features.weather
 python -m src.features.ndvi
 python -m src.features.build_table
 
-python -m src.models.train      # about 6 minutes, writes results/
+python -m src.models.train      # about 6 minutes, writes results/01_baseline_loyo/
+python -m src.models.train --scheme past   # past-only testing, about 2 minutes, writes results/02_past_only/
 python -m src.models.report     # failure chart from saved results
 ```
 

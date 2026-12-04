@@ -181,3 +181,25 @@ Yield sources found (2026-11-26). Proposed range: 2008–2025.
   - Keep Chiniot as its own district, and drop 2008–09 for Chiniot and Jhang.
   - Satellite and weather data use the same 36 boundaries.
   - The mapping lives in `data/district_mapping.csv`.
+
+## Part 2: forecasting under climate shocks (agreed 2026-12-04)
+
+Working title: *Uncertainty-Aware Wheat Yield Forecasting Under Climate Shocks in Punjab, Pakistan.*
+
+Goal: by 31 March, forecast district yield, flag unusual seasons (green / amber / red) and widen the range when the season is unusual.
+
+Two kinds of failure:
+- **Unusual inputs.** The season is unlike the training years (2019: record wet, cool, green). Can be seen in the inputs.
+- **Hidden damage.** Damage the inputs do not show (April hail, flood-damaged land, disease). Needs outside data (flood history) or a later forecast.
+
+| Phase | What | Days |
+|---|---|---|
+| 9 | Past-only testing: test 2015-2025, train on earlier years only, ranges calibrated on earlier years only | 1 |
+| 10 | Unusual-season score per district-year against past values; green/amber/red; test if score goes with error | 1.5 |
+| 11 | Ranges that widen with the score (normalized conformal); rerun 2026 with flags | 1 |
+| 12 | Flood table (2010, 2014, 2022, 2023, 2025 floods, next wheat season) and NDVI green-up date | 3 |
+| 13 | Small model changes (only if time) | 1-2 |
+| 14 | Write-up for the LOI | 1 |
+
+Results: one folder per run in `results/` (`01_baseline_loyo/`, `02_past_only/`, ...), listed in `results/README.md`.
+Leave-one-year-out stays as a secondary check.

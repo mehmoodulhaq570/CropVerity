@@ -13,7 +13,7 @@ Unusual-season check: for each feature, the Punjab mean of the new year is
 compared with the training years. Record highs or lows are flagged, because
 the 2019 failure came from a season outside the training range.
 
-Outputs in results/:
+Outputs in results/01_baseline_loyo/:
     forecast_<year>.csv           one row per district
     forecast_<year>_season.csv    feature means: new year against training years
     forecast_<year>.meta.json     date made, training years, range width
@@ -32,7 +32,7 @@ import pandas as pd
 from src.config import PROCESSED, REPO
 from src.models.train import CANDIDATES, COVERAGE, conformal_q, fit_predict
 
-OUT = REPO / "results"
+OUT = REPO / "results" / "01_baseline_loyo"
 
 
 def new_season(table: pd.DataFrame, year: int) -> pd.DataFrame:

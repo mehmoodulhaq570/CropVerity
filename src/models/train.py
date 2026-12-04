@@ -9,22 +9,28 @@ Models (PLAN.md section 7):
 The ML models learn how far a district-year falls above or below its own trend,
 because tree models cannot extrapolate a yield trend by themselves.
 
-Testing: each year is held out in turn. Everything (trend, model, range) is fitted
-on the other years only.
+Testing, two schemes (--scheme):
+    loyo  each year is held out in turn; trend, model and range are fitted on all other
+          years (also later ones). Secondary check.
+    past  forecast as it would have been made at the time: test year y uses only years
+          before y (expanding window), test years FIRST_TEST..last. Main scheme from Part 2.
 
-Ranges (XGBoost): cross-conformal by year. Inside the training years, each year is
-held out once more to collect honest relative errors |y - pred| / pred. The
-80% quantile of those errors q gives the range pred * (1 - q) .. pred * (1 + q).
+Ranges (XGBoost), 80%: relative errors |y - pred| / pred are collected inside the
+training years, and their 80% quantile q gives pred * (1 - q) .. pred * (1 + q).
+    loyo  each training year held out once more (cross-conformal by year).
+    past  each training year from FIRST_CAL on is forecast from the years before it, so
+          the errors are true forecast errors (trend extrapolated one year ahead).
 
-Outputs in --out (default results/):
-    loyo_predictions.csv   one row per district, year and model
-    loyo_by_year.csv       error per year and model; coverage and width for xgboost
-    summary.csv            normal years against 2022
-    error_by_year.png      error per year, 2022 highlighted
-    ranges_2022.png        2022 ranges against true yield
+Outputs in --out (default results/01_baseline_loyo or results/02_past_only), prefix = scheme:
+    <scheme>_predictions.csv   one row per district, year and model
+    <scheme>_by_year.csv       error per year and model; coverage and width for xgboost
+    summary.csv                normal years against 2022
+    error_by_year.png          error per year, 2022 highlighted
+    ranges_2022.png            2022 ranges against true yield
 
 Run from the repo root:
-    python -m src.models.train
+    python -m src.models.train                    # loyo
+    python -m src.models.train --scheme past      # past-only
     python -m src.models.train --table <csv> --out <dir>    # e.g. synthetic test data
 """
 
@@ -48,6 +54,10 @@ from src.config import PROCESSED, REPO
 
 SHOCK_YEAR = 2022
 COVERAGE = 0.80
+FIRST_CAL = 2013   # past scheme: first year whose forecast error is used for ranges (5 years before it)
+FIRST_TEST = 2015  # past scheme: first test year (calibration errors from 2013 and 2014)
+RESULTS = {"loyo": REPO / "results" / "01_baseline_loyo", "past": REPO / "results" / "02_past_only"}
+XLABEL = {"loyo": "Held-out year", "past": "Forecast year (trained on earlier years only)"}
 CANDIDATES = [
     "yield_lag1",
     "rain_novmar_mm", "dry_spell_days", "tmax_mar_c", "heat_days_mar_35", "tmean_febmar_c",
@@ -104,16 +114,38 @@ def conformal_q(train: pd.DataFrame, feats: list[str]) -> float:
         inner, held = train[train.year != y], train[train.year == y]
         p = fit_predict("xgboost", inner, held, feats)
         errs.append(np.abs(held.yield_t_ha.to_numpy() - p) / p)
-    errs = np.concatenate(errs)
+    return quantile_q(np.concatenate(errs))
+
+
+def quantile_q(errs: np.ndarray) -> float:
     level = min(1.0, np.ceil((len(errs) + 1) * COVERAGE) / len(errs))
     return float(np.quantile(errs, level, method="higher"))
 
 
-def run(df: pd.DataFrame, feats: list[str]) -> pd.DataFrame:
+def conformal_q_past(train: pd.DataFrame, feats: list[str]) -> float:
+    """80% quantile of relative errors from forecasting each training year >= FIRST_CAL
+    using only the years before it."""
+    errs = []
+    for y in sorted(train.year.unique()):
+        if y < FIRST_CAL:
+            continue
+        inner, held = train[train.year < y], train[train.year == y]
+        p = fit_predict("xgboost", inner, held, feats)
+        errs.append(np.abs(held.yield_t_ha.to_numpy() - p) / p)
+    return quantile_q(np.concatenate(errs))
+
+
+def run(df: pd.DataFrame, feats: list[str], scheme: str = "loyo") -> pd.DataFrame:
     rows = []
     for y in sorted(df.year.unique()):
-        train, test = df[df.year != y], df[df.year == y]
-        q = conformal_q(train, feats)
+        if scheme == "past":
+            if y < FIRST_TEST:
+                continue
+            train, test = df[df.year < y], df[df.year == y]
+            q = conformal_q_past(train, feats)
+        else:
+            train, test = df[df.year != y], df[df.year == y]
+            q = conformal_q(train, feats)
         for name in MODELS:
             p = fit_predict(name, train, test, feats)
             out = test[["district", "year", "yield_t_ha"]].assign(model=name, pred=p)
@@ -155,10 +187,10 @@ def style(ax, title=None, xlabel=None, ylabel=None, tick=TICK) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_error(by_year: pd.DataFrame, path: Path) -> None:
+def plot_error(by_year: pd.DataFrame, path: Path, xlabel: str = XLABEL["loyo"]) -> None:
     fig, ax = plt.subplots(figsize=(12, 6))
-    style(ax, title="District Wheat Yield Error by Held-out Year, Punjab",
-          xlabel="Held-out year", ylabel="Mean absolute error (%)")
+    style(ax, title="District Wheat Yield Error by Year, Punjab",
+          xlabel=xlabel, ylabel="Mean absolute error (%)")
     ax.axvspan(SHOCK_YEAR - 0.4, SHOCK_YEAR + 0.4, color="#eeeeee", zorder=0)
     ax.text(SHOCK_YEAR, 0.98, f"{SHOCK_YEAR}\nheatwave", transform=ax.get_xaxis_transform(),
             ha="center", va="top", fontsize=12, color=TEXT2)
@@ -206,8 +238,10 @@ def plot_ranges(pred: pd.DataFrame, path: Path) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", type=Path, default=PROCESSED / "model_table.csv")
-    ap.add_argument("--out", type=Path, default=REPO / "results")
+    ap.add_argument("--scheme", choices=["loyo", "past"], default="loyo")
+    ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args()
+    a.out = a.out or RESULTS[a.scheme]
 
     df = pd.read_csv(a.table).dropna(subset=["yield_t_ha"])
     feats = [c for c in CANDIDATES if c in df.columns]
@@ -217,14 +251,14 @@ def main() -> None:
     if missing:
         print(f"not in table: {', '.join(missing)}")
 
-    pred = run(df, feats)
+    pred = run(df, feats, a.scheme)
     by_year, summary = score(pred)
 
     a.out.mkdir(parents=True, exist_ok=True)
-    pred.to_csv(a.out / "loyo_predictions.csv", index=False, float_format="%.4f")
-    by_year.to_csv(a.out / "loyo_by_year.csv", index=False, float_format="%.2f")
+    pred.to_csv(a.out / f"{a.scheme}_predictions.csv", index=False, float_format="%.4f")
+    by_year.to_csv(a.out / f"{a.scheme}_by_year.csv", index=False, float_format="%.2f")
     summary.to_csv(a.out / "summary.csv", index=False, float_format="%.2f")
-    plot_error(by_year, a.out / "error_by_year.png")
+    plot_error(by_year, a.out / "error_by_year.png", XLABEL[a.scheme])
     plot_ranges(pred, a.out / "ranges_2022.png")
 
     print("\n" + summary.round(1).to_string(index=False))

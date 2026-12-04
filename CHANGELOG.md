@@ -29,3 +29,6 @@
 - Temperature features now read only the harvest-year ERA5 file (Feb-Mar lies inside it). Values do not change.
 - README: 2026 forecast section (Punjab 3.39 t/ha, range 3.03-3.74, unusual-season check) and how to forecast a new season. DATA.md: notes on the 2026 data.
 - Charts restyled to match the paper figures: serif font, bold titles and labels, dashed grid, 300 dpi. Redraw without retraining by calling `plot_error` and `plot_ranges` from `src.models.train`, or run `python -m src.models.report`.
+- Results now kept in one folder per run (`results/01_baseline_loyo/`, `results/02_past_only/`), listed in `results/README.md`.
+- Past-only testing (`python -m src.models.train --scheme past`): each year 2015-2025 forecast from earlier years only. XGBoost error 7.7%, 80% range coverage 79%.
+- `python -m src.models.compare_runs` compares two runs on their shared years.
