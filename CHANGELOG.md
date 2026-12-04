@@ -25,3 +25,7 @@
 - README results section: error table, range coverage, why 2019 failed, and the 2021 data source caveat.
 - Failure chart: error and range coverage by year (`results/failure_by_year.png`, `src/models/report.py`).
 - Removed the empty `notebooks/` folder.
+- 2026 forecast: download scripts and features take one extra season (`--year 2026` / `2026`), and `src/models/forecast.py` predicts it per district with 80% ranges, a Punjab average and an unusual-season check.
+- Temperature features now read only the harvest-year ERA5 file (Feb-Mar lies inside it). Values do not change.
+- README: 2026 forecast section (Punjab 3.39 t/ha, range 3.03-3.74, unusual-season check) and how to forecast a new season. DATA.md: notes on the 2026 data.
+- Charts restyled to match the paper figures: serif font, bold titles and labels, dashed grid, 300 dpi. Redraw without retraining by calling `plot_error` and `plot_ranges` from `src.models.train`, or run `python -m src.models.report`.

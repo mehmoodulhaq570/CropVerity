@@ -15,9 +15,11 @@ Job ids are kept in RAW/era5/jobs.json so a rerun resumes.
 Saved to RAW/era5/era5land_t2m_hourly_<year>.nc
 Run from the repo root:
     python -m src.download.era5_land
+    python -m src.download.era5_land 2026   # one extra season: Jan-Mar of that year
 """
 
 import json
+import sys
 import time
 
 from ecmwf.datastores import Client
@@ -42,20 +44,20 @@ def client() -> Client:
 
 
 def request(year: int) -> dict:
-    months = ["10", "11", "12"] if year == 2007 else ["01", "02", "03"] if year == 2025 else \
+    months = ["10", "11", "12"] if year == 2007 else ["01", "02", "03"] if year >= 2025 else \
              ["01", "02", "03", "10", "11", "12"]
     return {"variable": ["2m_temperature"], "year": str(year), "month": months,
             "day": [f"{d:02d}" for d in range(1, 32)], "time": [f"{h:02d}:00" for h in range(24)],
             "data_format": "netcdf", "download_format": "unarchived", "area": AREA}
 
 
-def main() -> None:
+def main(years=YEARS) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     c = client()
     t0 = time.time()
     jobs = json.loads(JOBS.read_text()) if JOBS.exists() else {}
-    names = {f"era5land_t2m_hourly_{y}.nc": y for y in YEARS}
-    jobs = {n: j for n, j in jobs.items() if n in names}  # drop old-format entries
+    names = {f"era5land_t2m_hourly_{y}.nc": y for y in years}
+    jobs = {n: j for n, j in jobs.items() if n in names or n.startswith("era5land_")}
 
     while True:
         todo = [n for n in names if not have(OUT / n)]
@@ -94,4 +96,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main([int(a) for a in sys.argv[1:]] or YEARS)

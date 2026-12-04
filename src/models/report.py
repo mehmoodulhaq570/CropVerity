@@ -18,10 +18,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from src.config import REPO
-from src.models.train import COLORS, COVERAGE, GRID, TEXT, TEXT2, style
+from src.models.train import BAD, COLORS, COVERAGE, LEGEND, TEXT, TEXT2, style
 
 NOTES = {2010: "2010", 2015: "2015", 2019: "2019: wet, green season,\nyield still fell"}
-BAD = "#d63b3b"
 
 
 def plot_failure(by_year: pd.DataFrame, path: Path) -> None:
@@ -29,41 +28,38 @@ def plot_failure(by_year: pd.DataFrame, path: Path) -> None:
     ref = by_year[by_year.model == "reference"].sort_values("year").set_index("year")
     years = x.index.to_list()
 
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 6.4), dpi=150, sharex=True,
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 10), sharex=True,
                                  gridspec_kw={"height_ratios": [1.15, 1]})
+    style(a1, title="(a) Yield Error by Held-out Year", ylabel="Mean absolute error (%)")
+    style(a2, title=f"(b) Coverage of the {COVERAGE:.0%} Range", xlabel="Held-out year",
+          ylabel="Districts inside range (%)")
     for ax in (a1, a2):
-        style(ax)
         for yr in NOTES:
-            ax.axvspan(yr - 0.4, yr + 0.4, color="#f2f2f2", zorder=0)
+            ax.axvspan(yr - 0.4, yr + 0.4, color="#eeeeee", zorder=0)
 
-    a1.plot(ref.index, ref.mape, "--", color=COLORS["reference"], linewidth=2, marker="o",
-            markersize=4, label="Trend reference (no weather, no satellite)")
-    a1.plot(x.index, x.mape, "-", color=COLORS["xgboost"], linewidth=2, marker="o",
-            markersize=4, label="XGBoost (weather + NDVI)")
+    a1.plot(ref.index, ref.mape, "--", color=COLORS["reference"], lw=1.8, marker="o",
+            ms=5, label="Trend reference (no weather, no satellite)")
+    a1.plot(x.index, x.mape, "-", color=COLORS["xgboost"], lw=1.8, marker="o",
+            ms=5, label="XGBoost (weather + NDVI)")
     for yr, txt in NOTES.items():
         if yr == 2019 and yr in x.index:
-            a1.annotate(txt, (yr, x.mape[yr]), xytext=(8, -2), textcoords="offset points",
-                        fontsize=8.5, color=TEXT2, va="top")
+            a1.annotate(txt, (yr, x.mape[yr]), xytext=(10, -2), textcoords="offset points",
+                        fontsize=12, color=TEXT2, va="top")
         elif yr in x.index:
             a1.text(yr, 0.02, txt, transform=a1.get_xaxis_transform(), ha="center",
-                    va="bottom", fontsize=8.5, color=TEXT2)
+                    va="bottom", fontsize=12, color=TEXT2)
     a1.set_ylim(0, max(x.mape.max(), ref.mape.max()) * 1.18)
-    a1.set_ylabel("Mean absolute % error", color=TEXT, fontsize=10)
-    a1.set_title("Where the Punjab wheat baseline fails (each year held out in turn)",
-                 loc="left", color=TEXT, fontsize=11)
-    a1.legend(frameon=False, fontsize=8.5, loc="upper left", labelcolor=TEXT)
+    a1.legend(fontsize=LEGEND, loc="upper left")
 
     cov = x.coverage
     colors = [BAD if c < 60 else COLORS["xgboost"] for c in cov]
-    a2.bar(x.index, cov, width=0.6, color=colors)
-    a2.axhline(COVERAGE * 100, color=TEXT, linewidth=1, linestyle=":")
-    a2.text(0, 1.02, f"Dotted line: target {COVERAGE:.0%}", transform=a2.transAxes,
-            fontsize=8.5, color=TEXT2, va="bottom")
-    a2.set_ylim(0, 105)
-    a2.set_ylabel(f"% of districts inside\n{COVERAGE:.0%} range", color=TEXT, fontsize=10)
+    a2.bar(x.index, cov, width=0.6, color=colors, edgecolor="black", linewidth=0.8)
+    a2.axhline(COVERAGE * 100, color=TEXT, linewidth=1.2, linestyle="--")
+    a2.set_ylim(0, 110)
     a2.set_xticks(years[::2])
-    a2.text(1.0, -0.2, "Red: under 60% of districts inside their range.",
-            transform=a2.transAxes, ha="right", fontsize=8, color=TEXT2)
+    fig.text(0.5, -0.01, f"Each year held out in turn. Dashed line: target {COVERAGE:.0%}. "
+             "Red bars: under 60% of districts inside their range.",
+             ha="center", fontsize=12)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

@@ -16,6 +16,7 @@ Outputs:
     PROCESSED/ndvi_district_season.csv
 Run from the repo root:
     python -m src.features.ndvi
+    python -m src.features.ndvi --year 2026   # RAW/ndvi_2026/ -> PROCESSED/forecast_2026/
 """
 
 import re
@@ -103,6 +104,13 @@ def season_table(comp: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    global NDVI_DIR, OUT_COMP, OUT
+    if "--year" in sys.argv:
+        y = sys.argv[sys.argv.index("--year") + 1]
+        NDVI_DIR = RAW / f"ndvi_{y}"
+        OUT_COMP = PROCESSED / f"forecast_{y}" / "ndvi_district_composite.csv"
+        OUT = PROCESSED / f"forecast_{y}" / "ndvi_district_season.csv"
+        OUT.parent.mkdir(exist_ok=True)
     comp = composite_table()
     comp.to_csv(OUT_COMP, index=False, float_format="%.4f")
     season = season_table(comp)

@@ -111,6 +111,7 @@ Only data up to 31 March is used, so no information from after harvest leaks in.
 | 5 | Reference, linear, RF and XGBoost with leave-one-year-out |
 | 6 | Uncertainty ranges, 2022 charts |
 | 7 | README, results, push to GitHub |
+| Added 2026-12-02 | Forecast 2026 before official district yields; compare when CRS/PAS publish them |
 
 ## 11. Risks
 

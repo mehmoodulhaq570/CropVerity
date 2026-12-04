@@ -10,6 +10,8 @@ Run from the repo root:
     python -m src.download.ndvi_appeears submit    # once; saves task id
     python -m src.download.ndvi_appeears status
     python -m src.download.ndvi_appeears download  # when status is done
+One extra season (e.g. the 2026 forecast) goes to RAW/ndvi_<year>/:
+    python -m src.download.ndvi_appeears submit 2026   # then status/download 2026
 """
 
 import json
@@ -27,6 +29,7 @@ API = "https://appeears.earthdatacloud.nasa.gov/api"
 OUT = RAW / "ndvi"
 TASK = OUT / "task.json"
 YEARS = range(2008, 2026)  # harvest years
+TASK_NAME = "punjab_wheat_ndvi_2008_2025"
 LAYERS = ["_250m_16_days_NDVI", "_250m_16_days_pixel_reliability"]
 
 
@@ -58,7 +61,7 @@ def submit() -> None:
         sys.exit(f"already submitted: {task_id()}")
     task = {
         "task_type": "area",
-        "task_name": "punjab_wheat_ndvi_2008_2025",
+        "task_name": TASK_NAME,
         "params": {
             "dates": [{"startDate": f"10-16-{y - 1}", "endDate": f"04-07-{y}"} for y in YEARS],
             "layers": [{"product": "MOD13Q1.061", "layer": l} for l in LAYERS],
@@ -122,5 +125,16 @@ def cloud() -> None:
         download()
 
 
+def use_year(year: int) -> None:
+    """One extra season (forecast year) in its own folder: RAW/ndvi_<year>/."""
+    global OUT, TASK, YEARS, TASK_NAME
+    OUT = RAW / f"ndvi_{year}"
+    TASK = OUT / "task.json"
+    YEARS = [year]
+    TASK_NAME = f"punjab_wheat_ndvi_{year}"
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        use_year(int(sys.argv[2]))
     {"submit": submit, "status": status, "download": download, "cloud": cloud}[sys.argv[1]]()

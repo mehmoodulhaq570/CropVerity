@@ -42,6 +42,8 @@ The target is `yield_t_ha` (tonnes per hectare).
 - **Corrections:** Kasur and Lahore 2009–10 areas were swapped in the PBS source; corrected and flagged in `qc_note`. Jhang 2008–2009 is dropped, because Chiniot was still part of it.
 - **NDVI quality:** only pixels with MODIS pixel reliability 0–1 are kept. A district-month needs at least 30% of its cropland covered by good pixels. The composite starting 22 March is dropped, because it runs past the 31 March cutoff.
 - **Temperature:** the ERA5-Land daily-statistics product was too slow to request, so hourly data is downloaded and turned into daily values in Pakistan time (UTC+5).
+- **2026 forecast season:** rain (CHIRPS, Oct 2025–Mar 2026), temperature (ERA5-Land, Jan–Mar 2026) and NDVI (one AppEEARS request) were downloaded on 2 December 2026 with the same sources and steps. Features are in `data/processed/forecast_2026/`. NDVI: 12 composites, 4.2% of district values missing (cloud/QA). There is no 2026 yield yet: `yield_lag1` is the 2025 yield. For a rough Punjab check we use the April 2026 provincial production estimate (22.04 Mt) and the sown area from sowing reports (16.5–16.7 million acres). Both are press-reported figures, not CRS final estimates.
+- **Temperature files:** features use only the harvest-year ERA5-Land file (Jan–Mar), because February–March in Pakistan time lies inside it.
 - **Rainfall:** CHIRPS v2.0 may stop being updated after December 2026 (not checked). The baseline only uses past data, so this does not matter for now. New pipelines should use CHIRPS v3.
 
 ## Why there is no soil data

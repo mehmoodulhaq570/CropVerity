@@ -1,0 +1,21 @@
+{
+  "year": 2026,
+  "made_on": "2026-12-02",
+  "data_cutoff": "2026-03-31",
+  "model": "trend + XGBoost (src/models/train.py)",
+  "train_years": [
+    2008,
+    2025
+  ],
+  "train_rows": 644,
+  "coverage": 0.8,
+  "range_q": 0.1039,
+  "punjab_area_weighted_t_ha": {
+    "pred": 3.386,
+    "lo": 3.034,
+    "hi": 3.738,
+    "reference": 3.351,
+    "yield_lag1": 3.358
+  },
+  "weights": "wheat area in 2025 (new-year area not yet published)"
+}

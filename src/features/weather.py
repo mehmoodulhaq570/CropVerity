@@ -14,6 +14,7 @@ Output: PROCESSED/weather_district_season.csv
 Run from the repo root:
     python -m src.features.weather            # uses whatever files exist
     python -m src.features.weather --strict   # fail if any year is missing
+    python -m src.features.weather --year 2026   # one forecast season -> PROCESSED/forecast_2026/
 """
 
 import sys
@@ -74,7 +75,8 @@ def daily_local(files: list) -> xr.Dataset:
 def temp_features(strict: bool) -> pd.DataFrame:
     rows, W = [], None
     for y in YEARS:
-        files = [RAW / "era5" / f"era5land_t2m_hourly_{yy}.nc" for yy in (y - 1, y)]
+        # Feb-Mar in UTC+5 lies inside the Jan-Mar part of the harvest-year file.
+        files = [RAW / "era5" / f"era5land_t2m_hourly_{y}.nc"]
         if not all(f.exists() for f in files):
             if strict:
                 raise FileNotFoundError([str(f) for f in files if not f.exists()])
@@ -97,7 +99,13 @@ def temp_features(strict: bool) -> pd.DataFrame:
 
 
 def main() -> None:
+    global YEARS, OUT
     strict = "--strict" in sys.argv
+    if "--year" in sys.argv:
+        y = int(sys.argv[sys.argv.index("--year") + 1])
+        YEARS, strict = [y], True
+        OUT = PROCESSED / f"forecast_{y}" / "weather_district_season.csv"
+        OUT.parent.mkdir(exist_ok=True)
     parts = [p for p in (rain_features(strict), temp_features(strict)) if len(p)]
     if not parts:
         sys.exit("no weather data found")

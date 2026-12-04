@@ -9,9 +9,11 @@ Season = 1 Oct (year - 1) to 31 Mar (harvest year), 2008-2025.
 Saved to RAW/chirps/chirps_<harvest year>.nc with a decoded `time` axis.
 Run from the repo root:
     python -m src.download.chirps
+    python -m src.download.chirps 2026    # one extra season (forecast year)
 """
 
 import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -26,9 +28,9 @@ YEARS = range(2008, 2026)
 UNIX_JD = 2440587.5  # Julian day of 1970-01-01 00:00
 
 
-def main() -> None:
+def main(years=YEARS) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for y in YEARS:
+    for y in years:
         path = OUT / f"chirps_{y}.nc"
         if have(path):
             print(f"skip   {path.name}")
@@ -50,4 +52,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main([int(a) for a in sys.argv[1:]] or YEARS)
