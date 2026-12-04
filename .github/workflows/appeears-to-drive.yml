@@ -1,0 +1,83 @@
+# Download a finished NASA AppEEARS task on GitHub's servers and store it in Google Drive,
+# so large satellite downloads never go through the local PC. Started by hand:
+#   gh workflow run appeears-to-drive.yml -f dataset=flood -f task_id=<id>
+#   gh workflow run appeears-to-drive.yml -f dataset=hls -f task_id=<id>
+# flood: also builds data/processed/flood_district_monsoon.csv (src.features.flood),
+#        uploads it to Drive and commits it to the repo.
+name: appeears-to-drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "flood (MODIS MOD09A1) or hls (Sentinel-2 points)"
+        required: true
+        type: choice
+        options: [flood, hls]
+      task_id:
+        description: "AppEEARS task id (must be done)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      REMOTE: gdrive:crop-yield-data
+      APPEEARS_TASK_ID: ${{ inputs.task_id }}
+      EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+      EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-download.txt
+
+      - name: Install tools
+        env:
+          RCLONE_CONFIG_TEXT: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+          pip install -q -r requirements-download.txt
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_CONFIG_TEXT" > ~/.config/rclone/rclone.conf
+
+      - name: Pick folder
+        id: f
+        run: |
+          if [ "${{ inputs.dataset }}" = flood ]; then
+            echo "module=src.download.flood_appeears" >> "$GITHUB_OUTPUT"; echo "dir=flood_mod09" >> "$GITHUB_OUTPUT"
+          else
+            echo "module=src.download.hls_appeears" >> "$GITHUB_OUTPUT"; echo "dir=hls_points" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download from NASA (skips files already in Drive)
+        run: |
+          rclone copy "$REMOTE/raw/${{ steps.f.outputs.dir }}" "data/raw/${{ steps.f.outputs.dir }}" || true
+          python -m ${{ steps.f.outputs.module }} status
+          python -m ${{ steps.f.outputs.module }} download
+          du -sh "data/raw/${{ steps.f.outputs.dir }}"
+
+      - name: Upload to Drive
+        run: rclone copy "data/raw/${{ steps.f.outputs.dir }}" "$REMOTE/raw/${{ steps.f.outputs.dir }}"
+
+      - name: Build flood table
+        if: inputs.dataset == 'flood'
+        run: |
+          python -m src.features.flood
+          rclone copy data/processed "$REMOTE/processed" --include "flood_district_monsoon.csv"
+
+      - name: Commit flood table
+        if: inputs.dataset == 'flood'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/processed/flood_district_monsoon.csv
+          git commit -m "Flood table built from Drive data (task ${{ inputs.task_id }})" || echo "no changes"
+          git pull --rebase -q && git push

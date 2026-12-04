@@ -17,6 +17,8 @@ data/processed/*
 !data/processed/ndvi_district_composite.csv
 !data/processed/model_table.csv
 !data/processed/model_table.meta.json
+# built by the appeears-to-drive workflow
+!data/processed/flood_district_monsoon.csv
 # forecast-season features (e.g. forecast_2026/)
 !data/processed/forecast_*/
 .env
