@@ -1,0 +1,9 @@
+model,period,mape,n,coverage,width_pct
+linear,2022,5.72,36,,
+linear,normal years,8.42,360,,
+reference,2022,4.92,36,,
+reference,normal years,8.04,360,,
+rf,2022,5.08,36,,
+rf,normal years,7.98,360,,
+xgboost,2022,6.24,36,94.44,24.61
+xgboost,normal years,8.11,360,78.61,23.71

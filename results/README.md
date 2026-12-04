@@ -9,23 +9,23 @@ All runs on the same years, 2015-2025. Error = mean absolute % error per distric
 **Benchmark: run 02** (honest past-only testing). A new method counts as better only if it
 beats 02 on the check years 2021-2025, which must not be used to choose it.
 
-| | 01 Baseline | 02 Past only | 03 Best variant (v7) | 04 Unusual flag | 05 Flag-based ranges (B) | 06 Floods + green-up |
-|---|---|---|---|---|---|---|
-| Date | 2026-11-30 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 |
-| Testing | Leave one year out (also trains on later years) | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only |
-| **XGBoost error 2015-2025** | **6.8%** | **7.7%** | **7.4%** | 7.7% (same model as 02) | 7.7% (same model) | 7.7% (no input chosen); v11 7.7% |
-| Error 2015-2020 | 8.3% | 9.2% | 8.4% (used to choose) | 9.2% | 9.2% | v11: 9.6% |
-| Error 2021-2025 (check) | 4.9% | 5.8% | 6.1% | 5.8% | 5.8% | v11: 5.5% |
-| Trend-only error 2015-2025 | 6.9% | 7.8% | 7.5% (Punjab-wide trend) | 7.8% | 7.8% | 7.8% |
-| 80% range coverage | 82% | 79% | 81% | 79% (green 82, amber 75, red 65) | 78% (green 80, amber 77, red 65) | flooded districts 69% (n = 13) |
-| Range width | 21% | 23% | 23% | 23% | 23% (green 22, amber 26, red 24) | flooded 21% |
-| Worst year | 2019 (12.9%) | 2015 (12.3%) | 2015 | 2015 | 2015 | 2015 |
-| Realistic | No, has seen later years | Yes | Yes | Yes | Yes | Yes |
-| Verdict | Optimistic by about 1 point | Benchmark | No gain that holds (worse on 2021-2025) | Flag warns: coverage falls green 82 -> red 65; error 7.0 -> 9.1. Weak link to error size (rho 0.05) | Ranges do not fix red seasons: misses are shifts, not spread | Floods: 2015 flooded districts -17% vs -3% (p 0.06). Green-up late -> yield below forecast (p 0.0002), but not usable yet |
+| | 01 Baseline | 02 Past only | 03 Best variant (v7) | 04 Unusual flag | 05 Flag-based ranges (B) | 06 Floods + green-up | 07 April update |
+|---|---|---|---|---|---|---|---|
+| Date | 2026-11-30 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 |
+| Testing | Leave one year out (also trains on later years) | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only, 15 April cut-off |
+| **XGBoost error 2015-2025** | **6.8%** | **7.7%** | **7.4%** | 7.7% (same model as 02) | 7.7% (same model) | 7.7% (no input chosen); v11 7.7% | 7.9% |
+| Error 2015-2020 | 8.3% | 9.2% | 8.4% (used to choose) | 9.2% | 9.2% | v11: 9.6% | 9.2% |
+| Error 2021-2025 (check) | 4.9% | 5.8% | 6.1% | 5.8% | 5.8% | v11: 5.5% | 6.5% |
+| Trend-only error 2015-2025 | 6.9% | 7.8% | 7.5% (Punjab-wide trend) | 7.8% | 7.8% | 7.8% | 7.8% |
+| 80% range coverage | 82% | 79% | 81% | 79% (green 82, amber 75, red 65) | 78% (green 80, amber 77, red 65) | flooded districts 69% (n = 13) | 80% |
+| Range width | 21% | 23% | 23% | 23% | 23% (green 22, amber 26, red 24) | flooded 21% | 24% |
+| Worst year | 2019 (12.9%) | 2015 (12.3%) | 2015 | 2015 | 2015 | 2015 | 2015 (13.1%) |
+| Realistic | No, has seen later years | Yes | Yes | Yes | Yes | Yes | Yes |
+| Verdict | Optimistic by about 1 point | Benchmark | No gain that holds (worse on 2021-2025) | Flag warns: coverage falls green 82 -> red 65; error 7.0 -> 9.1. Weak link to error size (rho 0.05) | Ranges do not fix red seasons: misses are shifts, not spread | Floods: 2015 flooded districts -17% vs -3% (p 0.06). Green-up late -> yield below forecast (p 0.0002), but not usable yet | No gain: worse on 2021-2025; 2019 only 11.5 -> 11.2% |
 
 Run 01 on all years 2008-2025: error 7.0%, coverage 80%. Runs from 02 on start in 2015 because they need earlier years to train on.
 
-How to add a run: make a new folder `NN_name/`, add a column here with the same rows, and add a section below.
+How to add a run: make a new folder `NN_name/` with its own `README.md` (what it is, what changed from the previous run, how to make it, results, files), add a column here with the same rows, and add a section below.
 Numbers for a run: `python -m src.models.compare_runs --a results/02_past_only --b results/NN_name`.
 
 ## 01_baseline_loyo

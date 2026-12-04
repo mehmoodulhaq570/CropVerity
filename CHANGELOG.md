@@ -34,3 +34,5 @@
 - `python -m src.models.compare_runs` compares two runs on their shared years.
 - Model options in `src/models/train.py` (pooled trend, anomaly inputs, lagged trend gap, smaller XGBoost, damped correction); defaults unchanged. `python -m src.models.select_variants` tests 8 variants under past-only testing. None gives a gain that holds on 2021-2025 (`results/03_model_variants/`).
 - Unusual-season flag (green/amber/red), flag-based ranges, flood table (`data/floods_district.csv`) and NDVI green-up day (`src/features/greenup.py`); analysis in `python -m src.models.shocks`, results in `results/04_unusual_flag/`, `05_adaptive_ranges/`, `06_floods_greenup/`.
+- Each results folder has its own README (what changed from the previous run).
+- April update (15 April forecast): April rain and temperature download (`src/download/april.py`, temperature from the Open-Meteo ERA5-Land archive), features (`src/features/april.py`), past-only test (`src/models/april.py`). No gain over the 31 March forecast (`results/07_april_update/`).
