@@ -32,3 +32,4 @@
 - Results now kept in one folder per run (`results/01_baseline_loyo/`, `results/02_past_only/`), listed in `results/README.md`.
 - Past-only testing (`python -m src.models.train --scheme past`): each year 2015-2025 forecast from earlier years only. XGBoost error 7.7%, 80% range coverage 79%.
 - `python -m src.models.compare_runs` compares two runs on their shared years.
+- Model options in `src/models/train.py` (pooled trend, anomaly inputs, lagged trend gap, smaller XGBoost, damped correction); defaults unchanged. `python -m src.models.select_variants` tests 8 variants under past-only testing. None gives a gain that holds on 2021-2025 (`results/03_model_variants/`).

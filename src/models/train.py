@@ -76,6 +76,16 @@ C_RANGE, BAD = "#aec7e8", "#d62728"
 TEXT, TEXT2 = "black", "#444444"
 
 
+# Model options (Phase 13). The defaults reproduce the first baseline (01_baseline_loyo).
+#   trend      "district": own linear trend per district
+#              "pooled":   one Punjab-wide slope, own level per district
+#   anomaly    inputs minus the district's mean over the training years
+#   lag_resid  last year's yield as its gap from the trend (instead of the raw yield)
+#   xgb        "base" (300 trees, depth 3) or "small" (150 trees, depth 2, min_child_weight 5)
+#   damp       share of the ML correction added to the trend (1 = all of it)
+OPTS = {"trend": "district", "anomaly": False, "lag_resid": False, "xgb": "base", "damp": 1.0}
+
+
 def make_model(name: str):
     if name == "linear":
         return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LinearRegression())
@@ -83,19 +93,44 @@ def make_model(name: str):
         return make_pipeline(SimpleImputer(strategy="median"),
                              RandomForestRegressor(n_estimators=300, min_samples_leaf=5,
                                                    random_state=0, n_jobs=2))
+    if OPTS["xgb"] == "small":
+        return XGBRegressor(n_estimators=150, max_depth=2, min_child_weight=5, learning_rate=0.05,
+                            subsample=0.8, colsample_bytree=0.8, random_state=0, n_jobs=2)
     return XGBRegressor(n_estimators=300, max_depth=3, learning_rate=0.05, subsample=0.8,
                         colsample_bytree=0.8, random_state=0, n_jobs=2)
 
 
 def trend(train: pd.DataFrame, rows: pd.DataFrame) -> np.ndarray:
-    """Per-district linear trend fitted on `train`, evaluated at `rows`.
-    Falls back to the district mean (one training year) or the overall mean (none)."""
-    coefs = {}
-    for d, g in train.groupby("district"):
-        coefs[d] = np.polyfit(g.year, g.yield_t_ha, 1) if g.year.nunique() >= 2 else (0.0, g.yield_t_ha.mean())
+    """Linear trend fitted on `train`, evaluated at `rows` (district, year).
+    district: own slope per district; falls back to the district mean (one training year).
+    pooled: one slope for all districts, own level per district.
+    Districts not in `train` get the overall mean."""
     overall = train.yield_t_ha.mean()
+    if OPTS["trend"] == "pooled":
+        g = train.groupby("district")
+        dy, dt = train.yield_t_ha - g.yield_t_ha.transform("mean"), train.year - g.year.transform("mean")
+        slope = float((dy * dt).sum() / (dt * dt).sum())
+        m = g[["yield_t_ha", "year"]].mean()
+        coefs = {d: (slope, r.yield_t_ha - slope * r.year) for d, r in m.iterrows()}
+    else:
+        coefs = {}
+        for d, g in train.groupby("district"):
+            coefs[d] = np.polyfit(g.year, g.yield_t_ha, 1) if g.year.nunique() >= 2 else (0.0, g.yield_t_ha.mean())
     return np.array([np.polyval(coefs[d], y) if d in coefs else overall
                      for d, y in zip(rows.district, rows.year)])
+
+
+def model_inputs(train: pd.DataFrame, rows: pd.DataFrame, feats: list[str]) -> pd.DataFrame:
+    """Inputs for `rows`, built from `train` only (anomalies, lagged trend gap)."""
+    X = rows[feats].copy()
+    if OPTS["lag_resid"] and "yield_lag1" in feats:
+        X["yield_lag1"] = rows.yield_lag1.to_numpy() - trend(train, rows.assign(year=rows.year - 1))
+    if OPTS["anomaly"]:
+        cols = [c for c in feats if c != "yield_lag1"]
+        means = train.groupby("district")[cols].mean()
+        m = means.reindex(rows.district).fillna(train[cols].mean())
+        X[cols] = X[cols].to_numpy() - m.to_numpy()
+    return X
 
 
 def fit_predict(name: str, train: pd.DataFrame, test: pd.DataFrame, feats: list[str]) -> np.ndarray:
@@ -103,8 +138,8 @@ def fit_predict(name: str, train: pd.DataFrame, test: pd.DataFrame, feats: list[
     if name == "reference":
         return base
     resid = train.yield_t_ha.to_numpy() - trend(train, train)
-    model = make_model(name).fit(train[feats], resid)
-    return base + model.predict(test[feats])
+    model = make_model(name).fit(model_inputs(train, train, feats), resid)
+    return base + OPTS["damp"] * model.predict(model_inputs(train, test, feats))
 
 
 def conformal_q(train: pd.DataFrame, feats: list[str]) -> float:
