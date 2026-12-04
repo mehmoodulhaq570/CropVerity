@@ -3,13 +3,30 @@
 One folder per run. Older runs are kept so results can be compared as the model improves.
 Compare two runs on their shared years: `python -m src.models.compare_runs --a <dir> --b <dir>`.
 
-| Run | Date | Testing | Years tested | XGBoost error | Trend error | 80% range coverage | Range width |
-|---|---|---|---|---|---|---|---|
-| `01_baseline_loyo/` | 2026-11-30 | Leave one year out (also trains on later years) | 2008-2025 | 7.1% normal years | 7.2% | 79% | about 21% |
-| `02_past_only/` | 2026-12-04 | Past only: each year forecast from earlier years | 2015-2025 | 7.7% | 7.8% | 79% | 23% |
-| `03_model_variants/` | 2026-12-04 | Past only, 8 model variants | 2015-2025 | 7.4% (chosen v7) | 7.5% (pooled) | 81% | 23% |
+## Comparison table (update with every new run)
 
-Errors are the mean absolute % error per district. On the same years (2015-2025) leave-one-year-out gives 6.7% for XGBoost, so past-only testing adds about 1 point.
+All runs on the same years, 2015-2025. Error = mean absolute % error per district.
+**Benchmark: run 02** (honest past-only testing). A new method counts as better only if it
+beats 02 on the check years 2021-2025, which must not be used to choose it.
+
+| | 01 Baseline | 02 Past only | 03 Best variant (v7) | 04 Unusual flag | 05 Flag-based ranges (B) | 06 Floods + green-up |
+|---|---|---|---|---|---|---|
+| Date | 2026-11-30 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 |
+| Testing | Leave one year out (also trains on later years) | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only |
+| **XGBoost error 2015-2025** | **6.8%** | **7.7%** | **7.4%** | 7.7% (same model as 02) | 7.7% (same model) | 7.7% (no input chosen); v11 7.7% |
+| Error 2015-2020 | 8.3% | 9.2% | 8.4% (used to choose) | 9.2% | 9.2% | v11: 9.6% |
+| Error 2021-2025 (check) | 4.9% | 5.8% | 6.1% | 5.8% | 5.8% | v11: 5.5% |
+| Trend-only error 2015-2025 | 6.9% | 7.8% | 7.5% (Punjab-wide trend) | 7.8% | 7.8% | 7.8% |
+| 80% range coverage | 82% | 79% | 81% | 79% (green 82, amber 75, red 65) | 78% (green 80, amber 77, red 65) | flooded districts 69% (n = 13) |
+| Range width | 21% | 23% | 23% | 23% | 23% (green 22, amber 26, red 24) | flooded 21% |
+| Worst year | 2019 (12.9%) | 2015 (12.3%) | 2015 | 2015 | 2015 | 2015 |
+| Realistic | No, has seen later years | Yes | Yes | Yes | Yes | Yes |
+| Verdict | Optimistic by about 1 point | Benchmark | No gain that holds (worse on 2021-2025) | Flag warns: coverage falls green 82 -> red 65; error 7.0 -> 9.1. Weak link to error size (rho 0.05) | Ranges do not fix red seasons: misses are shifts, not spread | Floods: 2015 flooded districts -17% vs -3% (p 0.06). Green-up late -> yield below forecast (p 0.0002), but not usable yet |
+
+Run 01 on all years 2008-2025: error 7.0%, coverage 80%. Runs from 02 on start in 2015 because they need earlier years to train on.
+
+How to add a run: make a new folder `NN_name/`, add a column here with the same rows, and add a section below.
+Numbers for a run: `python -m src.models.compare_runs --a results/02_past_only --b results/NN_name`.
 
 ## 01_baseline_loyo
 First baseline (Phases 6-8). Also holds the dated 2026 forecast (`forecast_2026*`), made 2026-12-02 with this setup.
@@ -33,3 +50,28 @@ Made by `python -m src.models.select_variants`. All variants in `variants.csv`.
 | v7 pooled trend + small XGBoost + half correction (chosen) | 8.4% | 6.1% | 7.4% | 81% |
 
 Result: the chosen variant is better on the years used to choose it, but slightly worse on the check years. No variant gives a gain that holds up; all are within about 0.5 points, about the same as the trend alone (7.5% pooled). The default model is unchanged. Better accuracy needs new information (unusual-season flags, floods, sowing date: Phases 10-12), not model tweaks.
+
+## 04_unusual_flag
+Phase 10. Score per district-season = the most unusual input, in standard deviations from the district's own earlier seasons (rain, dry spells, March max temp, March heat days, Feb-Mar temp, NDVI peak, NDVI Nov-Mar). Flag: green under 2, amber 2-3, red 3 or more. Past-only.
+Made by `python -m src.models.shocks` (also writes 05 and 06).
+- First version (average of all inputs, percentile cut-offs) showed no link (rho 0.06) and almost never flagged later years. Replaced by the version above for two design reasons (averaging hides one extreme input; percentile cut-offs drift as history grows). Both are reported in `summary.json`.
+- Mean error: green 7.0%, amber 8.1%, red 9.1%. Coverage of the run-02 ranges: green 82%, amber 75%, red 65%. So flagged seasons are less reliable.
+- But the score hardly predicts the size of each district's error (Spearman rho 0.05, p 0.32). Many red flags (2022 heat days) had small errors.
+- 2019: 5 red, 16 amber. 2015: 14 red, 9 amber. 2026: all 36 districts green (Feb-Mar temp about 1.9 SD above normal, highest but under 2).
+- Files: `scores.csv`, `error_by_flag.csv`, `error_by_year.csv`, `summary.json`, `score_vs_error.png`.
+
+## 05_adaptive_ranges
+Phase 11. Two ways to widen ranges in flagged seasons, both calibrated on earlier seasons only:
+- A: range grows linearly with the score (normalized conformal). Worse: coverage 75% overall, 76% green.
+- B: separate 80% quantiles for green and for flagged seasons. Coverage 78%; green 80% with width 22% (narrower than 23%); amber 77%, width 26%; red still 65%, width 24%.
+- Neither fixes red seasons. Their misses are shifts of a whole season in one direction (2015: most districts below forecast), not more spread, and there are too few past flagged seasons to learn how wide to go.
+- Files: `coverage_width.csv`, `predictions.csv` (all three ranges per district-season), `forecast_2026_flags.csv`, `coverage_width_by_flag.png`.
+
+## 06_floods_greenup
+Phase 12. Flood table `data/floods_district.csv` (2010, 2014, 2022, 2023, 2025 floods; 2010 and part of 2014 still to verify). Green-up day from NDVI (`src/features/greenup.py`), as the gap from the district's earlier seasons.
+- Yield against trend in the season after a flood, major-flooded districts against the rest: 2011 0% vs +17% (p 0.20, n 4), 2015 -17% vs -3% (p 0.06, n 5), 2023 +2% vs +8% (p 0.20, n 3), 2024 +9% vs +9% (p 0.92, n 5). Lower in 3 of 4 seasons; only 2015 near significance. Few cases.
+- Model error in major-flooded districts: 12.2% against 7.7% overall. Treating them as flagged (method B) does not raise their coverage (69%, n = 13).
+- Green-up: a later green-up than usual goes with yield below forecast (Spearman rho -0.19, p 0.0002). Floods do not show a later green-up in MODIS (gap -5.7 vs -6.4 days).
+- As model inputs (choose on 2015-2020, check on 2021-2025): green-up gap, flood flag, both: all worse than baseline. v11 (linear green-up correction) is worse on 2015-2020 (9.6%) but better on 2021-2025 (5.5% vs 5.8%), so not chosen; worth retesting as more seasons come in.
+- 2026: the model expects major-flooded districts 1.7 points lower against trend than the rest.
+- Files: `flood_effect.csv`, `variants.csv`, `summary.json`, `coverage_width_score_plus_flood.csv`, `flood_effect.png`.

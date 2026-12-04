@@ -1,0 +1,29 @@
+{
+  "versionA_rms_rho_district": 0.059,
+  "versionA_p": 0.24,
+  "rho_district": 0.05,
+  "p_district": 0.32,
+  "rho_year": 0.255,
+  "p_year": 0.45,
+  "error_by_score_third": {
+    "low": 7.19,
+    "middle": 7.04,
+    "high": 8.12
+  },
+  "error_by_flag": {
+    "amber": 8.07,
+    "green": 7.04,
+    "red": 9.09
+  },
+  "n_by_flag": {
+    "amber": 73,
+    "green": 280,
+    "red": 43
+  },
+  "red_drivers": {
+    "rain": 19,
+    "March heat days": 18,
+    "dry spells": 5,
+    "NDVI peak": 1
+  }
+}

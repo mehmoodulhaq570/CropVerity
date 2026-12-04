@@ -1,0 +1,577 @@
+district,year,score,score_rms,top_input,top_z,flag
+Attock,2011,4.000,1.986,dry spells,4.000,red
+Bahawalnagar,2011,3.906,1.825,dry spells,3.910,red
+Bahawalpur,2011,4.000,1.991,dry spells,4.000,red
+Bhakkar,2011,4.000,1.991,dry spells,4.000,red
+Chakwal,2011,3.861,2.042,dry spells,3.860,red
+Chiniot,2011,4.000,2.416,dry spells,4.000,red
+D.G.Khan,2011,4.000,1.940,dry spells,4.000,red
+Faisalabad,2011,4.000,1.907,dry spells,4.000,red
+Gujranwala,2011,2.778,1.714,Feb-Mar temp,-2.780,amber
+Gujrat,2011,3.233,1.806,dry spells,3.230,red
+Hafizabad,2011,4.000,2.014,dry spells,4.000,red
+Jhang,2011,3.965,2.070,Feb-Mar temp,-3.970,red
+Jhelum,2011,3.951,1.967,dry spells,3.950,red
+Kasur,2011,4.000,1.971,dry spells,4.000,red
+Khanewal,2011,4.000,1.802,dry spells,4.000,red
+Khushab,2011,2.469,1.464,dry spells,2.470,amber
+Lahore,2011,3.053,1.641,dry spells,3.050,red
+Layyah,2011,4.000,1.919,dry spells,4.000,red
+Lodhran,2011,3.727,1.756,dry spells,3.730,red
+Mandi Baha-ud-Din,2011,3.233,1.709,dry spells,3.230,red
+Mianwali,2011,4.000,1.935,dry spells,4.000,red
+Multan,2011,4.000,1.794,dry spells,4.000,red
+Muzaffargarh,2011,4.000,1.850,dry spells,4.000,red
+Nankana Sahib,2011,4.000,1.922,dry spells,4.000,red
+Narowal,2011,2.181,1.386,Feb-Mar temp,-2.180,amber
+Okara,2011,4.000,1.952,dry spells,4.000,red
+Pakpattan,2011,3.771,1.681,dry spells,3.770,red
+Rahim Yar Khan,2011,4.000,1.929,dry spells,4.000,red
+Rajanpur,2011,4.000,1.923,dry spells,4.000,red
+Rawalpindi,2011,4.000,2.066,dry spells,4.000,red
+Sahiwal,2011,4.000,1.822,dry spells,4.000,red
+Sargodha,2011,2.553,1.525,Feb-Mar temp,-2.550,amber
+Sheikhupura,2011,2.963,1.734,dry spells,2.960,amber
+Sialkot,2011,2.351,1.298,Feb-Mar temp,-2.350,amber
+T.T.Singh,2011,4.000,1.845,dry spells,4.000,red
+Vehari,2011,4.000,1.769,dry spells,4.000,red
+Attock,2012,4.000,1.990,rain,-4.000,red
+Bahawalnagar,2012,2.659,1.277,Feb-Mar temp,-2.660,amber
+Bahawalpur,2012,3.024,1.810,dry spells,3.020,red
+Bhakkar,2012,2.813,1.704,NDVI peak,-2.810,amber
+Chakwal,2012,2.840,1.513,rain,-2.840,amber
+Chiniot,2012,3.189,1.664,NDVI peak,-3.190,red
+D.G.Khan,2012,3.039,1.539,Feb-Mar temp,-3.040,red
+Faisalabad,2012,2.958,1.696,Feb-Mar temp,-2.960,amber
+Gujranwala,2012,2.184,1.263,Feb-Mar temp,-2.180,amber
+Gujrat,2012,2.754,1.380,rain,-2.750,amber
+Hafizabad,2012,2.091,1.136,Feb-Mar temp,-2.090,amber
+Jhang,2012,3.707,2.001,NDVI peak,-3.710,red
+Jhelum,2012,2.663,1.495,rain,-2.660,amber
+Kasur,2012,2.995,1.580,Feb-Mar temp,-2.990,amber
+Khanewal,2012,2.816,1.595,Feb-Mar temp,-2.820,amber
+Khushab,2012,2.146,1.500,Feb-Mar temp,-2.150,amber
+Lahore,2012,2.748,1.362,Feb-Mar temp,-2.750,amber
+Layyah,2012,3.000,1.757,Feb-Mar temp,-3.000,amber
+Lodhran,2012,2.766,1.757,Feb-Mar temp,-2.770,amber
+Mandi Baha-ud-Din,2012,1.946,1.117,rain,-1.950,green
+Mianwali,2012,2.484,1.582,rain,-2.480,amber
+Multan,2012,2.904,1.667,Feb-Mar temp,-2.900,amber
+Muzaffargarh,2012,3.158,1.668,Feb-Mar temp,-3.160,red
+Nankana Sahib,2012,2.837,1.516,Feb-Mar temp,-2.840,amber
+Narowal,2012,2.244,1.053,Feb-Mar temp,-2.240,amber
+Okara,2012,3.011,1.657,Feb-Mar temp,-3.010,red
+Pakpattan,2012,2.891,1.624,Feb-Mar temp,-2.890,amber
+Rahim Yar Khan,2012,3.028,1.688,Feb-Mar temp,-3.030,red
+Rajanpur,2012,3.052,1.593,Feb-Mar temp,-3.050,red
+Rawalpindi,2012,4.000,2.036,rain,-4.000,red
+Sahiwal,2012,3.024,1.705,Feb-Mar temp,-3.020,red
+Sargodha,2012,2.232,1.358,Feb-Mar temp,-2.230,amber
+Sheikhupura,2012,2.661,1.391,Feb-Mar temp,-2.660,amber
+Sialkot,2012,2.115,1.225,Feb-Mar temp,-2.120,amber
+T.T.Singh,2012,2.884,1.583,Feb-Mar temp,-2.880,amber
+Vehari,2012,2.886,1.716,NDVI peak,-2.890,amber
+Attock,2013,1.716,0.943,rain,1.720,green
+Bahawalnagar,2013,1.120,0.815,March max temp,-1.120,green
+Bahawalpur,2013,1.653,1.068,March heat days,-1.650,green
+Bhakkar,2013,2.737,1.694,rain,2.740,amber
+Chakwal,2013,2.922,1.373,rain,2.920,amber
+Chiniot,2013,2.727,1.470,rain,2.730,amber
+D.G.Khan,2013,1.763,1.009,rain,1.760,green
+Faisalabad,2013,1.891,1.235,rain,1.890,green
+Gujranwala,2013,3.746,1.692,rain,3.750,red
+Gujrat,2013,4.000,1.786,rain,4.000,red
+Hafizabad,2013,3.130,1.529,rain,3.130,red
+Jhang,2013,2.033,1.498,rain,2.030,amber
+Jhelum,2013,3.635,1.574,rain,3.630,red
+Kasur,2013,1.827,1.119,March max temp,-1.830,green
+Khanewal,2013,1.205,0.901,March max temp,-1.210,green
+Khushab,2013,3.180,1.707,rain,3.180,red
+Lahore,2013,2.620,1.415,rain,2.620,amber
+Layyah,2013,1.828,1.232,rain,1.830,green
+Lodhran,2013,1.695,1.013,NDVI peak,1.700,green
+Mandi Baha-ud-Din,2013,3.750,1.660,rain,3.750,red
+Mianwali,2013,4.000,1.817,rain,4.000,red
+Multan,2013,1.840,1.058,dry spells,1.840,green
+Muzaffargarh,2013,1.157,0.750,March heat days,-1.160,green
+Nankana Sahib,2013,2.318,1.353,rain,2.320,amber
+Narowal,2013,4.000,1.725,rain,4.000,red
+Okara,2013,1.560,1.085,March max temp,-1.560,green
+Pakpattan,2013,1.342,0.986,March max temp,-1.340,green
+Rahim Yar Khan,2013,2.039,1.024,March heat days,-2.040,amber
+Rajanpur,2013,2.094,1.034,March heat days,-2.090,amber
+Rawalpindi,2013,2.072,1.271,NDVI peak,2.070,amber
+Sahiwal,2013,1.352,1.012,March max temp,-1.350,green
+Sargodha,2013,3.067,1.544,rain,3.070,red
+Sheikhupura,2013,3.285,1.615,rain,3.280,red
+Sialkot,2013,4.000,1.724,rain,4.000,red
+T.T.Singh,2013,1.561,1.071,March max temp,-1.560,green
+Vehari,2013,0.957,0.727,March max temp,-0.960,green
+Attock,2014,2.409,1.186,March max temp,-2.410,amber
+Bahawalnagar,2014,1.846,1.039,March max temp,-1.850,green
+Bahawalpur,2014,2.019,1.277,March max temp,-2.020,amber
+Bhakkar,2014,2.800,1.412,March max temp,-2.800,amber
+Chakwal,2014,2.616,1.661,March max temp,-2.620,amber
+Chiniot,2014,2.484,1.274,March max temp,-2.480,amber
+D.G.Khan,2014,2.376,1.404,March max temp,-2.380,amber
+Faisalabad,2014,2.435,1.254,March max temp,-2.440,amber
+Gujranwala,2014,2.929,1.471,March max temp,-2.930,amber
+Gujrat,2014,2.872,1.664,rain,2.870,amber
+Hafizabad,2014,2.954,1.477,March max temp,-2.950,amber
+Jhang,2014,2.013,1.089,March max temp,-2.010,amber
+Jhelum,2014,3.010,1.769,rain,3.010,red
+Kasur,2014,2.319,1.242,March max temp,-2.320,amber
+Khanewal,2014,1.911,1.186,March max temp,-1.910,green
+Khushab,2014,2.913,1.544,March max temp,-2.910,amber
+Lahore,2014,2.735,1.393,March max temp,-2.740,amber
+Layyah,2014,2.585,1.386,March max temp,-2.590,amber
+Lodhran,2014,1.934,1.308,March max temp,-1.930,green
+Mandi Baha-ud-Din,2014,2.826,1.554,March max temp,-2.830,amber
+Mianwali,2014,2.682,1.601,March max temp,-2.680,amber
+Multan,2014,1.981,1.306,March max temp,-1.980,green
+Muzaffargarh,2014,2.100,1.290,March max temp,-2.100,amber
+Nankana Sahib,2014,2.635,1.380,March max temp,-2.630,amber
+Narowal,2014,2.624,1.699,rain,2.620,amber
+Okara,2014,2.068,1.114,March max temp,-2.070,amber
+Pakpattan,2014,1.961,1.101,March max temp,-1.960,green
+Rahim Yar Khan,2014,2.024,1.276,March max temp,-2.020,amber
+Rajanpur,2014,2.134,1.409,March max temp,-2.130,amber
+Rawalpindi,2014,2.479,1.508,March max temp,-2.480,amber
+Sahiwal,2014,2.027,1.095,March max temp,-2.030,amber
+Sargodha,2014,2.857,1.501,March max temp,-2.860,amber
+Sheikhupura,2014,2.890,1.494,March max temp,-2.890,amber
+Sialkot,2014,2.489,1.574,March max temp,-2.490,amber
+T.T.Singh,2014,2.008,1.075,March max temp,-2.010,amber
+Vehari,2014,1.965,1.126,March max temp,-1.970,green
+Attock,2015,2.704,1.453,rain,2.700,amber
+Bahawalnagar,2015,1.687,0.880,March max temp,-1.690,green
+Bahawalpur,2015,1.615,1.045,March max temp,-1.620,green
+Bhakkar,2015,2.025,1.294,March max temp,-2.030,amber
+Chakwal,2015,3.917,1.740,rain,3.920,red
+Chiniot,2015,2.449,1.245,rain,2.450,amber
+D.G.Khan,2015,1.814,1.140,March max temp,-1.810,green
+Faisalabad,2015,2.396,1.443,rain,2.400,amber
+Gujranwala,2015,3.023,1.457,rain,3.020,red
+Gujrat,2015,4.000,1.773,rain,4.000,red
+Hafizabad,2015,2.811,1.456,rain,2.810,amber
+Jhang,2015,1.938,1.073,March max temp,-1.940,green
+Jhelum,2015,4.000,1.836,rain,4.000,red
+Kasur,2015,2.177,1.321,March max temp,-2.180,amber
+Khanewal,2015,1.913,1.208,March max temp,-1.910,green
+Khushab,2015,3.066,1.523,rain,3.070,red
+Lahore,2015,3.219,1.563,rain,3.220,red
+Layyah,2015,2.061,1.119,March max temp,-2.060,amber
+Lodhran,2015,1.779,1.278,dry spells,1.780,green
+Mandi Baha-ud-Din,2015,3.456,1.543,rain,3.460,red
+Mianwali,2015,3.087,1.458,rain,3.090,red
+Multan,2015,1.672,1.055,March max temp,-1.670,green
+Muzaffargarh,2015,1.668,0.985,March max temp,-1.670,green
+Nankana Sahib,2015,3.527,1.746,rain,3.530,red
+Narowal,2015,4.000,1.667,rain,4.000,red
+Okara,2015,2.043,1.121,March max temp,-2.040,amber
+Pakpattan,2015,1.872,0.963,March max temp,-1.870,green
+Rahim Yar Khan,2015,1.833,0.932,dry spells,1.830,green
+Rajanpur,2015,1.504,0.953,March max temp,-1.500,green
+Rawalpindi,2015,3.162,1.621,rain,3.160,red
+Sahiwal,2015,1.964,1.061,March max temp,-1.960,green
+Sargodha,2015,3.054,1.507,rain,3.050,red
+Sheikhupura,2015,3.585,1.809,rain,3.580,red
+Sialkot,2015,4.000,1.668,rain,4.000,red
+T.T.Singh,2015,2.129,1.147,March max temp,-2.130,amber
+Vehari,2015,1.743,0.951,March max temp,-1.740,green
+Attock,2016,2.457,1.250,NDVI peak,2.460,amber
+Bahawalnagar,2016,1.604,0.875,dry spells,-1.600,green
+Bahawalpur,2016,1.929,1.171,NDVI peak,1.930,green
+Bhakkar,2016,0.924,0.583,NDVI Nov-Mar,0.920,green
+Chakwal,2016,1.910,1.012,NDVI peak,1.910,green
+Chiniot,2016,0.884,0.482,NDVI Nov-Mar,0.880,green
+D.G.Khan,2016,2.951,1.388,rain,2.950,amber
+Faisalabad,2016,0.805,0.471,NDVI Nov-Mar,0.810,green
+Gujranwala,2016,1.026,0.565,rain,-1.030,green
+Gujrat,2016,1.543,0.848,NDVI Nov-Mar,1.540,green
+Hafizabad,2016,0.691,0.430,NDVI Nov-Mar,0.690,green
+Jhang,2016,0.806,0.545,NDVI Nov-Mar,0.810,green
+Jhelum,2016,1.706,0.956,NDVI Nov-Mar,1.710,green
+Kasur,2016,0.703,0.516,rain,-0.700,green
+Khanewal,2016,1.215,0.748,dry spells,-1.210,green
+Khushab,2016,1.358,0.730,dry spells,-1.360,green
+Lahore,2016,1.185,0.573,rain,-1.190,green
+Layyah,2016,1.158,0.655,NDVI Nov-Mar,1.160,green
+Lodhran,2016,1.913,1.148,dry spells,-1.910,green
+Mandi Baha-ud-Din,2016,1.246,0.689,dry spells,-1.250,green
+Mianwali,2016,1.381,0.807,dry spells,-1.380,green
+Multan,2016,1.965,1.128,rain,1.960,green
+Muzaffargarh,2016,2.580,1.113,rain,2.580,amber
+Nankana Sahib,2016,1.001,0.601,NDVI Nov-Mar,1.000,green
+Narowal,2016,1.660,0.802,rain,-1.660,green
+Okara,2016,0.904,0.516,NDVI peak,0.900,green
+Pakpattan,2016,1.556,0.849,dry spells,-1.560,green
+Rahim Yar Khan,2016,1.691,0.754,dry spells,1.690,green
+Rajanpur,2016,1.929,1.101,rain,1.930,green
+Rawalpindi,2016,3.127,1.516,NDVI peak,3.130,red
+Sahiwal,2016,1.075,0.666,NDVI Nov-Mar,1.070,green
+Sargodha,2016,1.043,0.558,NDVI Nov-Mar,1.040,green
+Sheikhupura,2016,1.064,0.615,rain,-1.060,green
+Sialkot,2016,1.052,0.564,rain,-1.050,green
+T.T.Singh,2016,0.982,0.556,NDVI Nov-Mar,0.980,green
+Vehari,2016,1.413,0.766,dry spells,-1.410,green
+Attock,2017,0.995,0.601,NDVI Nov-Mar,-1.000,green
+Bahawalnagar,2017,1.117,0.735,dry spells,1.120,green
+Bahawalpur,2017,1.789,0.878,NDVI peak,1.790,green
+Bhakkar,2017,0.917,0.581,March heat days,0.920,green
+Chakwal,2017,0.677,0.324,Feb-Mar temp,0.680,green
+Chiniot,2017,1.014,0.695,Feb-Mar temp,1.010,green
+D.G.Khan,2017,1.977,1.087,NDVI peak,1.980,green
+Faisalabad,2017,1.767,0.846,dry spells,1.770,green
+Gujranwala,2017,0.870,0.460,NDVI peak,0.870,green
+Gujrat,2017,0.827,0.487,NDVI peak,0.830,green
+Hafizabad,2017,1.204,0.837,NDVI peak,1.200,green
+Jhang,2017,1.321,0.782,March heat days,1.320,green
+Jhelum,2017,0.937,0.477,NDVI peak,0.940,green
+Kasur,2017,1.725,0.956,dry spells,1.720,green
+Khanewal,2017,1.289,0.917,NDVI peak,1.290,green
+Khushab,2017,1.399,0.757,dry spells,-1.400,green
+Lahore,2017,2.043,0.942,dry spells,2.040,amber
+Layyah,2017,1.395,0.737,March heat days,1.390,green
+Lodhran,2017,1.769,1.052,NDVI peak,1.770,green
+Mandi Baha-ud-Din,2017,1.022,0.592,NDVI peak,1.020,green
+Mianwali,2017,1.187,0.636,NDVI peak,1.190,green
+Multan,2017,1.472,0.859,NDVI peak,1.470,green
+Muzaffargarh,2017,1.174,0.841,March heat days,1.170,green
+Nankana Sahib,2017,1.343,0.879,dry spells,1.340,green
+Narowal,2017,0.666,0.450,NDVI Nov-Mar,0.670,green
+Okara,2017,1.541,0.887,March heat days,1.540,green
+Pakpattan,2017,1.431,0.840,March heat days,1.430,green
+Rahim Yar Khan,2017,0.991,0.488,March heat days,0.990,green
+Rajanpur,2017,1.912,0.953,NDVI peak,1.910,green
+Rawalpindi,2017,0.954,0.453,dry spells,-0.950,green
+Sahiwal,2017,1.174,0.828,March heat days,1.170,green
+Sargodha,2017,1.211,0.727,March heat days,1.210,green
+Sheikhupura,2017,1.845,0.901,dry spells,1.840,green
+Sialkot,2017,0.756,0.504,dry spells,-0.760,green
+T.T.Singh,2017,1.470,0.847,dry spells,1.470,green
+Vehari,2017,1.174,0.808,March heat days,1.170,green
+Attock,2018,1.367,0.848,Feb-Mar temp,1.370,green
+Bahawalnagar,2018,1.305,0.763,Feb-Mar temp,1.310,green
+Bahawalpur,2018,1.492,0.944,Feb-Mar temp,1.490,green
+Bhakkar,2018,1.418,0.798,Feb-Mar temp,1.420,green
+Chakwal,2018,1.504,0.732,Feb-Mar temp,1.500,green
+Chiniot,2018,2.465,1.240,dry spells,-2.470,amber
+D.G.Khan,2018,1.663,1.178,NDVI peak,1.660,green
+Faisalabad,2018,1.388,0.795,Feb-Mar temp,1.390,green
+Gujranwala,2018,1.311,0.782,Feb-Mar temp,1.310,green
+Gujrat,2018,1.796,1.062,Feb-Mar temp,1.800,green
+Hafizabad,2018,1.479,0.918,Feb-Mar temp,1.480,green
+Jhang,2018,1.379,0.838,Feb-Mar temp,1.380,green
+Jhelum,2018,1.785,0.990,Feb-Mar temp,1.790,green
+Kasur,2018,1.092,0.591,Feb-Mar temp,1.090,green
+Khanewal,2018,1.402,0.845,March heat days,1.400,green
+Khushab,2018,1.647,0.884,Feb-Mar temp,1.650,green
+Lahore,2018,1.087,0.683,Feb-Mar temp,1.090,green
+Layyah,2018,1.400,0.962,Feb-Mar temp,1.400,green
+Lodhran,2018,1.471,1.029,NDVI peak,1.470,green
+Mandi Baha-ud-Din,2018,1.666,0.996,Feb-Mar temp,1.670,green
+Mianwali,2018,1.422,0.819,Feb-Mar temp,1.420,green
+Multan,2018,1.390,0.987,Feb-Mar temp,1.390,green
+Muzaffargarh,2018,1.332,0.936,Feb-Mar temp,1.330,green
+Nankana Sahib,2018,1.307,0.806,Feb-Mar temp,1.310,green
+Narowal,2018,1.456,0.996,NDVI peak,1.460,green
+Okara,2018,1.138,0.707,Feb-Mar temp,1.140,green
+Pakpattan,2018,1.315,0.903,dry spells,1.310,green
+Rahim Yar Khan,2018,1.367,0.810,Feb-Mar temp,1.370,green
+Rajanpur,2018,1.431,0.865,Feb-Mar temp,1.430,green
+Rawalpindi,2018,1.940,1.227,rain,-1.940,green
+Sahiwal,2018,1.402,0.795,March heat days,1.400,green
+Sargodha,2018,1.604,0.847,Feb-Mar temp,1.600,green
+Sheikhupura,2018,1.168,0.731,Feb-Mar temp,1.170,green
+Sialkot,2018,1.364,0.884,rain,-1.360,green
+T.T.Singh,2018,1.225,0.828,dry spells,-1.230,green
+Vehari,2018,1.402,0.819,March heat days,1.400,green
+Attock,2019,2.245,1.606,NDVI Nov-Mar,2.240,amber
+Bahawalnagar,2019,1.594,1.184,Feb-Mar temp,-1.590,green
+Bahawalpur,2019,3.101,1.723,dry spells,-3.100,red
+Bhakkar,2019,1.820,1.278,Feb-Mar temp,-1.820,green
+Chakwal,2019,2.223,1.630,NDVI peak,2.220,amber
+Chiniot,2019,1.881,1.259,Feb-Mar temp,-1.880,green
+D.G.Khan,2019,2.675,1.713,NDVI peak,2.670,amber
+Faisalabad,2019,2.007,1.317,Feb-Mar temp,-2.010,amber
+Gujranwala,2019,3.048,1.622,rain,3.050,red
+Gujrat,2019,3.239,1.681,rain,3.240,red
+Hafizabad,2019,2.419,1.647,rain,2.420,amber
+Jhang,2019,1.786,1.310,Feb-Mar temp,-1.790,green
+Jhelum,2019,2.575,1.584,rain,2.570,amber
+Kasur,2019,1.707,1.215,dry spells,-1.710,green
+Khanewal,2019,1.991,1.428,dry spells,-1.990,green
+Khushab,2019,1.859,1.412,Feb-Mar temp,-1.860,green
+Lahore,2019,1.962,1.292,rain,1.960,green
+Layyah,2019,1.717,1.218,Feb-Mar temp,-1.720,green
+Lodhran,2019,1.928,1.497,NDVI peak,1.930,green
+Mandi Baha-ud-Din,2019,2.979,1.610,rain,2.980,amber
+Mianwali,2019,2.039,1.499,NDVI peak,2.040,amber
+Multan,2019,1.767,1.222,Feb-Mar temp,-1.770,green
+Muzaffargarh,2019,1.822,1.359,NDVI peak,1.820,green
+Nankana Sahib,2019,1.957,1.389,Feb-Mar temp,-1.960,green
+Narowal,2019,3.831,1.728,rain,3.830,red
+Okara,2019,2.221,1.268,dry spells,-2.220,amber
+Pakpattan,2019,2.292,1.277,dry spells,-2.290,amber
+Rahim Yar Khan,2019,2.032,1.225,Feb-Mar temp,-2.030,amber
+Rajanpur,2019,2.141,1.714,Feb-Mar temp,-2.140,amber
+Rawalpindi,2019,2.438,1.667,NDVI Nov-Mar,2.440,amber
+Sahiwal,2019,2.115,1.305,dry spells,-2.110,amber
+Sargodha,2019,2.000,1.340,Feb-Mar temp,-2.000,amber
+Sheikhupura,2019,2.666,1.573,rain,2.670,amber
+Sialkot,2019,3.495,1.622,rain,3.490,red
+T.T.Singh,2019,1.887,1.255,Feb-Mar temp,-1.890,green
+Vehari,2019,1.626,1.037,Feb-Mar temp,-1.630,green
+Attock,2020,1.975,1.129,NDVI Nov-Mar,1.970,green
+Bahawalnagar,2020,1.417,1.132,March max temp,-1.420,green
+Bahawalpur,2020,2.803,1.491,dry spells,-2.800,amber
+Bhakkar,2020,2.616,1.552,rain,2.620,amber
+Chakwal,2020,2.523,1.380,rain,2.520,amber
+Chiniot,2020,2.028,1.100,rain,2.030,amber
+D.G.Khan,2020,2.094,1.656,March max temp,-2.090,amber
+Faisalabad,2020,2.277,1.401,rain,2.280,amber
+Gujranwala,2020,1.935,1.025,rain,1.940,green
+Gujrat,2020,2.730,1.452,rain,2.730,amber
+Hafizabad,2020,1.742,1.085,rain,1.740,green
+Jhang,2020,1.997,1.246,rain,2.000,green
+Jhelum,2020,2.936,1.464,rain,2.940,amber
+Kasur,2020,2.132,1.229,rain,2.130,amber
+Khanewal,2020,1.796,1.106,March max temp,-1.800,green
+Khushab,2020,2.339,1.274,rain,2.340,amber
+Lahore,2020,2.303,1.214,rain,2.300,amber
+Layyah,2020,2.266,1.561,March max temp,-2.270,amber
+Lodhran,2020,2.375,1.180,dry spells,-2.370,amber
+Mandi Baha-ud-Din,2020,2.455,1.214,rain,2.450,amber
+Mianwali,2020,2.652,1.347,rain,2.650,amber
+Multan,2020,2.192,1.254,dry spells,-2.190,amber
+Muzaffargarh,2020,1.884,1.354,March max temp,-1.880,green
+Nankana Sahib,2020,2.069,1.347,rain,2.070,amber
+Narowal,2020,2.704,1.233,rain,2.700,amber
+Okara,2020,2.172,1.229,rain,2.170,amber
+Pakpattan,2020,1.639,1.045,March max temp,-1.640,green
+Rahim Yar Khan,2020,1.856,1.276,March heat days,-1.860,green
+Rajanpur,2020,1.810,1.498,NDVI Nov-Mar,1.810,green
+Rawalpindi,2020,2.844,1.706,rain,2.840,amber
+Sahiwal,2020,2.086,1.222,rain,2.090,amber
+Sargodha,2020,2.182,1.151,rain,2.180,amber
+Sheikhupura,2020,2.003,1.121,rain,2.000,amber
+Sialkot,2020,3.178,1.386,rain,3.180,red
+T.T.Singh,2020,1.952,1.132,March max temp,-1.950,green
+Vehari,2020,1.457,0.964,March max temp,-1.460,green
+Attock,2021,1.455,0.727,Feb-Mar temp,1.450,green
+Bahawalnagar,2021,1.420,0.748,Feb-Mar temp,1.420,green
+Bahawalpur,2021,4.000,1.767,dry spells,4.000,red
+Bhakkar,2021,2.053,0.981,Feb-Mar temp,2.050,amber
+Chakwal,2021,1.665,0.755,Feb-Mar temp,1.660,green
+Chiniot,2021,1.663,0.937,Feb-Mar temp,1.660,green
+D.G.Khan,2021,1.692,1.003,Feb-Mar temp,1.690,green
+Faisalabad,2021,1.460,0.813,Feb-Mar temp,1.460,green
+Gujranwala,2021,1.139,0.609,Feb-Mar temp,1.140,green
+Gujrat,2021,1.161,0.605,Feb-Mar temp,1.160,green
+Hafizabad,2021,1.283,0.683,Feb-Mar temp,1.280,green
+Jhang,2021,1.712,0.979,Feb-Mar temp,1.710,green
+Jhelum,2021,1.402,0.728,Feb-Mar temp,1.400,green
+Kasur,2021,1.233,0.702,Feb-Mar temp,1.230,green
+Khanewal,2021,1.560,0.788,Feb-Mar temp,1.560,green
+Khushab,2021,1.951,0.961,Feb-Mar temp,1.950,green
+Lahore,2021,1.163,0.619,Feb-Mar temp,1.160,green
+Layyah,2021,1.793,0.898,Feb-Mar temp,1.790,green
+Lodhran,2021,4.000,1.687,dry spells,4.000,red
+Mandi Baha-ud-Din,2021,1.298,0.579,Feb-Mar temp,1.300,green
+Mianwali,2021,2.163,0.983,Feb-Mar temp,2.160,amber
+Multan,2021,1.519,0.761,Feb-Mar temp,1.520,green
+Muzaffargarh,2021,4.000,1.708,dry spells,4.000,red
+Nankana Sahib,2021,1.284,0.726,Feb-Mar temp,1.280,green
+Narowal,2021,1.153,0.680,Feb-Mar temp,1.150,green
+Okara,2021,1.364,0.720,Feb-Mar temp,1.360,green
+Pakpattan,2021,1.442,0.717,Feb-Mar temp,1.440,green
+Rahim Yar Khan,2021,4.000,1.664,dry spells,4.000,red
+Rajanpur,2021,1.526,0.946,Feb-Mar temp,1.530,green
+Rawalpindi,2021,1.524,0.818,NDVI Nov-Mar,1.520,green
+Sahiwal,2021,1.479,0.708,Feb-Mar temp,1.480,green
+Sargodha,2021,1.741,0.954,dry spells,-1.740,green
+Sheikhupura,2021,1.170,0.587,Feb-Mar temp,1.170,green
+Sialkot,2021,1.078,0.579,Feb-Mar temp,1.080,green
+T.T.Singh,2021,1.475,0.854,Feb-Mar temp,1.470,green
+Vehari,2021,1.520,0.771,Feb-Mar temp,1.520,green
+Attock,2022,1.540,0.818,March max temp,1.540,green
+Bahawalnagar,2022,4.000,1.765,March heat days,4.000,red
+Bahawalpur,2022,4.000,1.848,March heat days,4.000,red
+Bhakkar,2022,3.509,1.678,March heat days,3.510,red
+Chakwal,2022,1.606,0.780,March max temp,1.610,green
+Chiniot,2022,2.749,1.475,March heat days,2.750,amber
+D.G.Khan,2022,3.744,1.925,March heat days,3.740,red
+Faisalabad,2022,3.456,1.564,March heat days,3.460,red
+Gujranwala,2022,1.466,0.915,March heat days,1.470,green
+Gujrat,2022,1.415,0.862,March max temp,1.420,green
+Hafizabad,2022,2.199,1.225,March heat days,2.200,amber
+Jhang,2022,4.000,1.874,March heat days,4.000,red
+Jhelum,2022,1.413,0.937,March max temp,1.410,green
+Kasur,2022,2.775,1.249,March heat days,2.780,amber
+Khanewal,2022,4.000,1.736,March heat days,4.000,red
+Khushab,2022,2.330,1.255,March heat days,2.330,amber
+Lahore,2022,1.335,0.856,March heat days,1.340,green
+Layyah,2022,4.000,1.826,March heat days,4.000,red
+Lodhran,2022,4.000,1.729,March heat days,4.000,red
+Mandi Baha-ud-Din,2022,1.597,1.034,March heat days,1.600,green
+Mianwali,2022,1.912,1.355,March max temp,1.910,green
+Multan,2022,4.000,1.722,March heat days,4.000,red
+Muzaffargarh,2022,4.000,1.791,March heat days,4.000,red
+Nankana Sahib,2022,2.383,1.236,March heat days,2.380,amber
+Narowal,2022,1.551,0.831,rain,1.550,green
+Okara,2022,3.770,1.593,March heat days,3.770,red
+Pakpattan,2022,4.000,1.696,March heat days,4.000,red
+Rahim Yar Khan,2022,4.000,1.727,March heat days,4.000,red
+Rajanpur,2022,4.000,1.892,March heat days,4.000,red
+Rawalpindi,2022,1.428,0.928,NDVI peak,1.430,green
+Sahiwal,2022,4.000,1.687,March heat days,4.000,red
+Sargodha,2022,1.567,0.935,March max temp,1.570,green
+Sheikhupura,2022,2.095,1.077,March heat days,2.090,amber
+Sialkot,2022,1.554,0.861,rain,1.550,green
+T.T.Singh,2022,3.456,1.588,March heat days,3.460,red
+Vehari,2022,4.000,1.689,March heat days,4.000,red
+Attock,2023,1.724,1.000,rain,-1.720,green
+Bahawalnagar,2023,1.093,0.670,NDVI Nov-Mar,1.090,green
+Bahawalpur,2023,1.574,1.052,dry spells,1.570,green
+Bhakkar,2023,1.326,0.702,NDVI Nov-Mar,1.330,green
+Chakwal,2023,1.145,0.779,NDVI Nov-Mar,1.140,green
+Chiniot,2023,1.052,0.631,Feb-Mar temp,1.050,green
+D.G.Khan,2023,1.392,0.782,NDVI Nov-Mar,1.390,green
+Faisalabad,2023,1.291,0.698,NDVI peak,-1.290,green
+Gujranwala,2023,1.394,0.793,rain,-1.390,green
+Gujrat,2023,1.788,0.926,rain,-1.790,green
+Hafizabad,2023,1.382,0.754,NDVI Nov-Mar,1.380,green
+Jhang,2023,0.986,0.636,Feb-Mar temp,0.990,green
+Jhelum,2023,1.100,0.749,rain,-1.100,green
+Kasur,2023,1.168,0.738,dry spells,1.170,green
+Khanewal,2023,1.144,0.798,dry spells,1.140,green
+Khushab,2023,1.180,0.670,NDVI Nov-Mar,1.180,green
+Lahore,2023,1.500,0.770,NDVI peak,-1.500,green
+Layyah,2023,1.554,0.842,NDVI Nov-Mar,1.550,green
+Lodhran,2023,2.016,1.016,dry spells,2.020,amber
+Mandi Baha-ud-Din,2023,1.031,0.668,rain,-1.030,green
+Mianwali,2023,1.372,0.691,NDVI Nov-Mar,1.370,green
+Multan,2023,1.973,0.995,dry spells,1.970,green
+Muzaffargarh,2023,1.374,0.857,NDVI Nov-Mar,1.370,green
+Nankana Sahib,2023,1.174,0.673,NDVI Nov-Mar,1.170,green
+Narowal,2023,1.682,0.928,rain,-1.680,green
+Okara,2023,0.698,0.534,March heat days,-0.700,green
+Pakpattan,2023,1.361,0.770,dry spells,1.360,green
+Rahim Yar Khan,2023,1.649,0.824,March heat days,-1.650,green
+Rajanpur,2023,1.580,1.068,NDVI Nov-Mar,1.580,green
+Rawalpindi,2023,2.025,1.106,NDVI Nov-Mar,2.030,amber
+Sahiwal,2023,0.737,0.621,March heat days,-0.740,green
+Sargodha,2023,0.977,0.513,Feb-Mar temp,0.980,green
+Sheikhupura,2023,1.093,0.691,NDVI Nov-Mar,1.090,green
+Sialkot,2023,1.681,0.896,rain,-1.680,green
+T.T.Singh,2023,0.880,0.669,NDVI peak,-0.880,green
+Vehari,2023,1.567,0.970,NDVI peak,-1.570,green
+Attock,2024,1.373,0.714,NDVI Nov-Mar,1.370,green
+Bahawalnagar,2024,1.764,0.979,dry spells,1.760,green
+Bahawalpur,2024,2.344,1.125,NDVI peak,2.340,amber
+Bhakkar,2024,0.887,0.527,NDVI Nov-Mar,0.890,green
+Chakwal,2024,1.263,0.712,NDVI Nov-Mar,1.260,green
+Chiniot,2024,0.652,0.453,dry spells,-0.650,green
+D.G.Khan,2024,1.481,0.870,NDVI peak,1.480,green
+Faisalabad,2024,0.670,0.527,Feb-Mar temp,-0.670,green
+Gujranwala,2024,0.899,0.479,NDVI Nov-Mar,0.900,green
+Gujrat,2024,1.154,0.571,NDVI Nov-Mar,1.150,green
+Hafizabad,2024,0.952,0.552,NDVI Nov-Mar,0.950,green
+Jhang,2024,0.782,0.454,March heat days,-0.780,green
+Jhelum,2024,1.258,0.667,NDVI Nov-Mar,1.260,green
+Kasur,2024,0.780,0.515,NDVI Nov-Mar,0.780,green
+Khanewal,2024,2.036,0.861,dry spells,2.040,amber
+Khushab,2024,1.055,0.587,dry spells,-1.060,green
+Lahore,2024,1.130,0.555,dry spells,-1.130,green
+Layyah,2024,0.924,0.634,NDVI Nov-Mar,0.920,green
+Lodhran,2024,1.189,0.635,dry spells,1.190,green
+Mandi Baha-ud-Din,2024,0.769,0.476,NDVI Nov-Mar,0.770,green
+Mianwali,2024,1.040,0.620,dry spells,-1.040,green
+Multan,2024,1.626,0.725,dry spells,1.630,green
+Muzaffargarh,2024,0.998,0.719,NDVI Nov-Mar,1.000,green
+Nankana Sahib,2024,1.208,0.698,NDVI Nov-Mar,1.210,green
+Narowal,2024,1.336,0.683,NDVI Nov-Mar,1.340,green
+Okara,2024,0.764,0.570,dry spells,-0.760,green
+Pakpattan,2024,0.802,0.602,dry spells,-0.800,green
+Rahim Yar Khan,2024,1.481,0.811,NDVI peak,1.480,green
+Rajanpur,2024,1.941,1.135,NDVI peak,1.940,green
+Rawalpindi,2024,1.300,0.685,NDVI Nov-Mar,1.300,green
+Sahiwal,2024,0.703,0.526,March heat days,-0.700,green
+Sargodha,2024,0.618,0.395,NDVI Nov-Mar,0.620,green
+Sheikhupura,2024,0.929,0.517,NDVI Nov-Mar,0.930,green
+Sialkot,2024,0.722,0.450,NDVI Nov-Mar,0.720,green
+T.T.Singh,2024,0.632,0.501,NDVI Nov-Mar,0.630,green
+Vehari,2024,1.868,0.831,dry spells,1.870,green
+Attock,2025,2.075,1.004,rain,-2.070,amber
+Bahawalnagar,2025,0.632,0.389,NDVI Nov-Mar,0.630,green
+Bahawalpur,2025,2.113,0.956,dry spells,2.110,amber
+Bhakkar,2025,2.169,1.091,dry spells,2.170,amber
+Chakwal,2025,2.046,1.029,rain,-2.050,amber
+Chiniot,2025,1.018,0.642,rain,-1.020,green
+D.G.Khan,2025,1.483,0.891,NDVI peak,1.480,green
+Faisalabad,2025,0.734,0.525,rain,-0.730,green
+Gujranwala,2025,1.062,0.632,rain,-1.060,green
+Gujrat,2025,2.327,1.109,rain,-2.330,amber
+Hafizabad,2025,1.036,0.791,rain,-1.040,green
+Jhang,2025,0.955,0.638,Feb-Mar temp,0.950,green
+Jhelum,2025,2.282,0.963,rain,-2.280,amber
+Kasur,2025,0.516,0.336,March heat days,-0.520,green
+Khanewal,2025,0.965,0.577,NDVI peak,-0.960,green
+Khushab,2025,1.397,0.777,rain,-1.400,green
+Lahore,2025,0.487,0.282,rain,-0.490,green
+Layyah,2025,0.906,0.690,Feb-Mar temp,0.910,green
+Lodhran,2025,2.509,1.054,dry spells,2.510,amber
+Mandi Baha-ud-Din,2025,1.667,0.853,rain,-1.670,green
+Mianwali,2025,1.834,0.861,rain,-1.830,green
+Multan,2025,0.650,0.426,Feb-Mar temp,0.650,green
+Muzaffargarh,2025,0.685,0.558,NDVI Nov-Mar,0.690,green
+Nankana Sahib,2025,0.981,0.718,NDVI peak,0.980,green
+Narowal,2025,1.318,0.720,rain,-1.320,green
+Okara,2025,0.641,0.393,March heat days,-0.640,green
+Pakpattan,2025,0.748,0.395,March heat days,-0.750,green
+Rahim Yar Khan,2025,0.799,0.454,Feb-Mar temp,0.800,green
+Rajanpur,2025,1.071,0.760,NDVI Nov-Mar,1.070,green
+Rawalpindi,2025,2.865,1.315,rain,-2.870,amber
+Sahiwal,2025,0.676,0.459,March heat days,-0.680,green
+Sargodha,2025,1.384,0.762,rain,-1.380,green
+Sheikhupura,2025,0.844,0.567,NDVI Nov-Mar,0.840,green
+Sialkot,2025,1.950,0.883,rain,-1.950,green
+T.T.Singh,2025,0.714,0.505,Feb-Mar temp,0.710,green
+Vehari,2025,0.766,0.497,NDVI peak,-0.770,green
+Attock,2026,1.739,0.891,Feb-Mar temp,1.740,green
+Bahawalnagar,2026,1.661,0.943,Feb-Mar temp,1.660,green
+Bahawalpur,2026,1.738,0.806,Feb-Mar temp,1.740,green
+Bhakkar,2026,1.833,0.986,Feb-Mar temp,1.830,green
+Chakwal,2026,1.831,0.819,Feb-Mar temp,1.830,green
+Chiniot,2026,1.664,0.831,Feb-Mar temp,1.660,green
+D.G.Khan,2026,1.767,1.052,Feb-Mar temp,1.770,green
+Faisalabad,2026,1.390,0.703,Feb-Mar temp,1.390,green
+Gujranwala,2026,1.805,0.854,Feb-Mar temp,1.810,green
+Gujrat,2026,1.926,0.945,Feb-Mar temp,1.930,green
+Hafizabad,2026,1.778,0.830,Feb-Mar temp,1.780,green
+Jhang,2026,1.631,0.832,Feb-Mar temp,1.630,green
+Jhelum,2026,1.900,0.922,Feb-Mar temp,1.900,green
+Kasur,2026,1.262,0.633,Feb-Mar temp,1.260,green
+Khanewal,2026,1.612,0.818,Feb-Mar temp,1.610,green
+Khushab,2026,1.731,0.978,Feb-Mar temp,1.730,green
+Lahore,2026,1.411,0.851,NDVI peak,-1.410,green
+Layyah,2026,1.784,0.839,Feb-Mar temp,1.780,green
+Lodhran,2026,1.662,0.843,Feb-Mar temp,1.660,green
+Mandi Baha-ud-Din,2026,1.923,0.898,Feb-Mar temp,1.920,green
+Mianwali,2026,1.659,0.717,Feb-Mar temp,1.660,green
+Multan,2026,1.692,0.949,Feb-Mar temp,1.690,green
+Muzaffargarh,2026,1.722,0.862,Feb-Mar temp,1.720,green
+Nankana Sahib,2026,1.367,0.653,Feb-Mar temp,1.370,green
+Narowal,2026,1.392,0.674,Feb-Mar temp,1.390,green
+Okara,2026,1.316,0.670,Feb-Mar temp,1.320,green
+Pakpattan,2026,1.357,0.757,Feb-Mar temp,1.360,green
+Rahim Yar Khan,2026,1.586,0.736,Feb-Mar temp,1.590,green
+Rajanpur,2026,1.812,0.978,Feb-Mar temp,1.810,green
+Rawalpindi,2026,1.858,0.985,Feb-Mar temp,1.860,green
+Sahiwal,2026,1.391,0.702,Feb-Mar temp,1.390,green
+Sargodha,2026,1.701,0.789,Feb-Mar temp,1.700,green
+Sheikhupura,2026,1.493,0.681,Feb-Mar temp,1.490,green
+Sialkot,2026,1.570,0.775,Feb-Mar temp,1.570,green
+T.T.Singh,2026,1.485,0.728,Feb-Mar temp,1.480,green
+Vehari,2026,1.580,0.930,Feb-Mar temp,1.580,green

@@ -1,0 +1,37 @@
+district,pred,score,flag,top_input,top_z,lo_const,hi_const,lo_group,hi_group
+Gujrat,2.3915,1.9257,green,Feb-Mar temp,1.9300,2.1234,2.6596,2.1263,2.6567
+Mandi Baha-ud-Din,3.2689,1.9226,green,Feb-Mar temp,1.9200,2.9025,3.6353,2.9065,3.6313
+Jhelum,2.1890,1.8999,green,Feb-Mar temp,1.9000,1.9436,2.4344,1.9463,2.4317
+Rawalpindi,2.0620,1.8581,green,Feb-Mar temp,1.8600,1.8309,2.2931,1.8334,2.2906
+Bhakkar,2.9114,1.8329,green,Feb-Mar temp,1.8300,2.5851,3.2377,2.5886,3.2342
+Chakwal,1.7647,1.8306,green,Feb-Mar temp,1.8300,1.5669,1.9625,1.5690,1.9604
+Rajanpur,3.7571,1.8122,green,Feb-Mar temp,1.8100,3.3360,4.1782,3.3405,4.1737
+Gujranwala,3.2561,1.8053,green,Feb-Mar temp,1.8100,2.8911,3.6211,2.8951,3.6171
+Layyah,3.1355,1.7840,green,Feb-Mar temp,1.7800,2.7840,3.4870,2.7879,3.4831
+Hafizabad,3.7504,1.7784,green,Feb-Mar temp,1.7800,3.3300,4.1708,3.3346,4.1662
+D.G.Khan,3.6822,1.7665,green,Feb-Mar temp,1.7700,3.2695,4.0949,3.2739,4.0905
+Attock,1.7925,1.7388,green,Feb-Mar temp,1.7400,1.5916,1.9934,1.5938,1.9912
+Bahawalpur,3.6774,1.7382,green,Feb-Mar temp,1.7400,3.2652,4.0896,3.2697,4.0851
+Khushab,2.3830,1.7313,green,Feb-Mar temp,1.7300,2.1159,2.6501,2.1188,2.6472
+Muzaffargarh,3.3279,1.7218,green,Feb-Mar temp,1.7200,2.9549,3.7009,2.9589,3.6969
+Sargodha,3.0273,1.7015,green,Feb-Mar temp,1.7000,2.6880,3.3666,2.6916,3.3630
+Multan,3.9195,1.6916,green,Feb-Mar temp,1.6900,3.4802,4.3588,3.4849,4.3541
+Chiniot,3.8521,1.6642,green,Feb-Mar temp,1.6600,3.4203,4.2839,3.4250,4.2792
+Lodhran,3.9204,1.6621,green,Feb-Mar temp,1.6600,3.4810,4.3598,3.4857,4.3551
+Bahawalnagar,3.8025,1.6612,green,Feb-Mar temp,1.6600,3.3763,4.2287,3.3809,4.2241
+Mianwali,3.0383,1.6591,green,Feb-Mar temp,1.6600,2.6977,3.3789,2.7014,3.3752
+Jhang,3.7581,1.6311,green,Feb-Mar temp,1.6300,3.3369,4.1793,3.3414,4.1748
+Khanewal,3.8425,1.6124,green,Feb-Mar temp,1.6100,3.4118,4.2732,3.4165,4.2685
+Rahim Yar Khan,3.8383,1.5856,green,Feb-Mar temp,1.5900,3.4081,4.2685,3.4127,4.2639
+Vehari,3.8582,1.5799,green,Feb-Mar temp,1.5800,3.4257,4.2907,3.4304,4.2860
+Sialkot,2.7673,1.5695,green,Feb-Mar temp,1.5700,2.4571,3.0775,2.4605,3.0741
+Sheikhupura,3.6274,1.4932,green,Feb-Mar temp,1.4900,3.2208,4.0340,3.2252,4.0296
+T.T.Singh,3.8620,1.4848,green,Feb-Mar temp,1.4800,3.4291,4.2949,3.4338,4.2902
+Lahore,3.8483,1.4106,green,NDVI peak,-1.4100,3.4169,4.2797,3.4216,4.2750
+Narowal,2.6406,1.3915,green,Feb-Mar temp,1.3900,2.3446,2.9366,2.3478,2.9334
+Sahiwal,3.8754,1.3913,green,Feb-Mar temp,1.3900,3.4410,4.3098,3.4457,4.3051
+Faisalabad,3.8570,1.3900,green,Feb-Mar temp,1.3900,3.4247,4.2893,3.4294,4.2846
+Nankana Sahib,4.0542,1.3668,green,Feb-Mar temp,1.3700,3.5998,4.5086,3.6047,4.5037
+Pakpattan,3.9475,1.3570,green,Feb-Mar temp,1.3600,3.5050,4.3900,3.5098,4.3852
+Okara,4.0655,1.3160,green,Feb-Mar temp,1.3200,3.6098,4.5212,3.6147,4.5163
+Kasur,3.7783,1.2617,green,Feb-Mar temp,1.2600,3.3548,4.2018,3.3594,4.1972

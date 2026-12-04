@@ -1,0 +1,15 @@
+{
+  "greenup_gap_vs_signed_error_rho": -0.185,
+  "p": 0.00022,
+  "abs_greenup_gap_vs_abs_error_rho": -0.03,
+  "p_abs": 0.56,
+  "greenup_gap_mean_by_major_flood_days": {
+    "0": -6.42,
+    "1": -5.65
+  },
+  "flooded_major_seasons_coverage_const": 69.2,
+  "flooded_major_seasons_coverage_with_flood_widening": 69.2,
+  "flooded_major_seasons_width_const": 19.6,
+  "flooded_major_seasons_width_with_flood_widening": 21.4,
+  "n_flooded_major_test_rows": 13
+}

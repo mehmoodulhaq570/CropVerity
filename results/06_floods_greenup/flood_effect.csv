@@ -1,0 +1,17 @@
+season,flooded,measure,n_flooded,flooded_mean,others_mean,difference,p_perm
+2011,major,trend_gap,4,0.460,17.468,-17.007,0.200
+2011,any,trend_gap,7,2.546,18.724,-16.178,0.207
+2015,major,trend_gap,5,-17.269,-2.678,-14.591,0.057
+2015,major,err,5,-15.265,-3.027,-12.238,0.073
+2015,any,trend_gap,9,-11.377,-2.480,-8.897,0.161
+2015,any,err,9,-9.819,-3.029,-6.790,0.209
+2023,major,trend_gap,3,2.337,8.390,-6.053,0.202
+2023,major,err,3,4.339,7.418,-3.079,0.530
+2023,any,trend_gap,4,6.181,8.098,-1.917,0.650
+2023,any,err,4,7.378,7.135,0.243,0.957
+2024,major,trend_gap,5,9.102,8.698,0.404,0.916
+2024,major,err,5,5.472,6.058,-0.586,0.877
+2024,any,trend_gap,11,7.718,9.210,-1.492,0.617
+2024,any,err,11,3.660,6.996,-3.336,0.228
+2026,major,forecast_vs_trend (no actual yet),7,0.086,1.815,-1.729,
+2026,any,forecast_vs_trend (no actual yet),17,1.134,1.787,-0.653,

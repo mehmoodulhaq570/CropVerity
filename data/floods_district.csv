@@ -1,0 +1,49 @@
+flood_year,season,district,level,confidence,basis
+2010,2011,Muzaffargarh,major,to_verify,Indus flood 2010; district named in secondary accounts; FAO/SUPARCO 2010 rapid crop damage annex not yet checked
+2010,2011,Rajanpur,major,to_verify,Indus flood 2010; as above
+2010,2011,D.G.Khan,major,to_verify,Indus flood 2010; as above
+2010,2011,Layyah,major,to_verify,Indus flood 2010; as above
+2010,2011,Mianwali,minor,to_verify,Indus flood 2010; as above
+2010,2011,Bhakkar,minor,to_verify,Indus flood 2010; as above
+2010,2011,Rahim Yar Khan,minor,to_verify,Indus flood 2010; as above
+2014,2015,Jhang,major,reported,Sept 2014 Chenab/Jhelum flood; worst agricultural damage (Tribune citing PDMA initial report; study using PDMA data)
+2014,2015,Sialkot,major,reported,Sept 2014; higher crop losses (Pakistan Economic Survey 2014-15 Annex III citing NDMA)
+2014,2015,Gujranwala,major,reported,Sept 2014; higher crop losses (Economic Survey 2014-15 Annex III)
+2014,2015,Hafizabad,major,reported,Sept 2014; higher crop losses (Economic Survey 2014-15 Annex III)
+2014,2015,Gujrat,major,reported,Sept 2014; higher crop losses (Economic Survey 2014-15 Annex III)
+2014,2015,Chiniot,minor,to_verify,Sept 2014; on the Chenab between Hafizabad and Jhang; not named in sources checked
+2014,2015,Mandi Baha-ud-Din,minor,to_verify,Sept 2014; on the Jhelum/Chenab; not named in sources checked
+2014,2015,Muzaffargarh,minor,to_verify,Sept 2014; Chenab downstream; not named in sources checked
+2014,2015,Multan,minor,to_verify,Sept 2014; Chenab downstream; not named in sources checked
+2022,2023,D.G.Khan,major,reported,PDMA Punjab daily report 22-09-2022: about 354000 acres crop area
+2022,2023,Rajanpur,major,reported,PDMA Punjab daily report 22-09-2022: about 239000 acres crop area
+2022,2023,Layyah,major,reported,PDMA Punjab daily report 22-09-2022: about 106000 acres crop area
+2022,2023,Mianwali,minor,reported,PDMA Punjab daily report 22-09-2022: about 2000 acres crop area
+2023,2024,Okara,major,reported,Aug 2023 Sutlej flood; about 20000 acres (Dawn citing officials)
+2023,2024,Vehari,major,reported,Aug 2023 Sutlej flood; about 19000 acres (Dawn)
+2023,2024,Bahawalpur,major,reported,Aug 2023 Sutlej flood; over 47000 acres (Dawn)
+2023,2024,Kasur,major,reported,Aug 2023 Sutlej flood; evacuations; PDMA deployment (Dawn)
+2023,2024,Bahawalnagar,major,reported,Aug 2023 Sutlej flood; evacuations; PDMA deployment (Dawn)
+2023,2024,Pakpattan,minor,reported,Aug 2023 Sutlej flood; PDMA deployment (Dawn)
+2023,2024,Lodhran,minor,reported,Aug 2023 Sutlej flood; rescues (Dawn)
+2023,2024,Multan,minor,reported,Aug 2023; PDMA deployment (Dawn)
+2023,2024,Khanewal,minor,reported,Aug 2023; about 9000 acres (Dawn)
+2023,2024,Layyah,minor,reported,Aug 2023; about 5800 acres (Dawn)
+2023,2024,Nankana Sahib,minor,reported,Aug 2023; about 800 acres (Dawn)
+2025,2026,Sialkot,major,reported,FAO 2025: 25% of cropland flooded; PDMA: 1069 mauzas
+2025,2026,Narowal,major,reported,FAO 2025: 18% of cropland flooded; PDMA: 908 mauzas
+2025,2026,Bhakkar,major,reported,FAO 2025: 17% of cropland flooded
+2025,2026,Bahawalpur,major,reported,FAO 2025: largest flooded cropland area (829 km2)
+2025,2026,Khanewal,major,reported,FAO 2025: 520 km2 cropland flooded
+2025,2026,Mianwali,major,reported,FAO 2025: 490 km2 cropland flooded
+2025,2026,Jhang,major,reported,PDMA: 313 mauzas (third most)
+2025,2026,Gujranwala,minor,reported,PDMA district list (Dawn)
+2025,2026,Hafizabad,minor,reported,PDMA district list; army called in (Dawn)
+2025,2026,Chiniot,minor,reported,PDMA district list (Dawn)
+2025,2026,Multan,minor,reported,PDMA district list (Dawn)
+2025,2026,Muzaffargarh,minor,reported,PDMA district list (Dawn)
+2025,2026,Kasur,minor,reported,PDMA district list; army called in (Dawn)
+2025,2026,Okara,minor,reported,Army called in (Dawn)
+2025,2026,Lahore,minor,reported,Army called in (Dawn)
+2025,2026,Sargodha,minor,reported,Army called in (Dawn)
+2025,2026,Faisalabad,minor,reported,Army called in (Dawn)

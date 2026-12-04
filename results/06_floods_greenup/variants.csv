@@ -1,0 +1,6 @@
+variant,error_2015-2020,error_2021-2025,error_2015-2025,error_flooded_major,chosen,slope_range
+v0 baseline,9.21,5.85,7.68,12.18,True,
+v8 + green-up gap,9.29,6.13,7.85,13.03,False,
+v9 + flood last monsoon,9.25,5.96,7.75,12.88,False,
+v10 + both,9.26,6.12,7.83,13.07,False,
+v11 linear green-up correction,9.62,5.48,7.73,11.74,False,-0.0021 to -0.0002 per day
