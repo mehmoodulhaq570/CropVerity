@@ -1,0 +1,123 @@
+{
+  "cut_points": 2.0,
+  "check_against_list": [
+    {
+      "level": "major",
+      "n": 24,
+      "mean_excess": 3.52,
+      "median_excess": 2.03,
+      "share_flooded_sat": 50.0
+    },
+    {
+      "level": "minor",
+      "n": 24,
+      "mean_excess": 2.72,
+      "median_excess": 0.8,
+      "share_flooded_sat": 41.67
+    },
+    {
+      "level": "not on list",
+      "n": 528,
+      "mean_excess": 0.2,
+      "median_excess": -0.01,
+      "share_flooded_sat": 5.68
+    }
+  ],
+  "effect_2011_2025": {
+    "n_flooded": 37,
+    "n_others": 503,
+    "gap_flooded": -2.11,
+    "gap_others": 0.16,
+    "difference": -2.26,
+    "p_perm_within_season": 0.413,
+    "spearman_excess_vs_gap": -0.107,
+    "p_spearman": 0.0129,
+    "run02_2015_2025_by_flooded": {
+      "others": {
+        "n": 371,
+        "error": 7.77,
+        "yield_vs_forecast": -0.18,
+        "coverage": 79.2
+      },
+      "flooded": {
+        "n": 25,
+        "error": 6.33,
+        "yield_vs_forecast": 2.34,
+        "coverage": 72.0
+      }
+    }
+  },
+  "main": {
+    "2015-2025": {
+      "error": 7.96,
+      "coverage": 77.8,
+      "width": 23.0
+    },
+    "2015-2020": {
+      "error": 9.5,
+      "coverage": 69.4,
+      "width": 22.1
+    },
+    "2021-2025": {
+      "error": 6.11,
+      "coverage": 87.8,
+      "width": 24.2
+    }
+  },
+  "alt": {
+    "2015-2025": {
+      "error": 7.88,
+      "coverage": 78.3,
+      "width": 22.7
+    },
+    "2015-2020": {
+      "error": 9.4,
+      "coverage": 69.9,
+      "width": 21.7
+    },
+    "2021-2025": {
+      "error": 6.04,
+      "coverage": 88.3,
+      "width": 23.8
+    }
+  },
+  "02": {
+    "2015-2025": {
+      "error": 7.68,
+      "coverage": 78.8,
+      "width": 22.8
+    },
+    "2015-2020": {
+      "error": 9.21,
+      "coverage": 70.4,
+      "width": 22.1
+    },
+    "2021-2025": {
+      "error": 5.85,
+      "coverage": 88.9,
+      "width": 23.7
+    }
+  },
+  "chosen_on_2015_2020": "02",
+  "2026": {
+    "flooded": [
+      "Multan",
+      "Bahawalpur",
+      "Pakpattan",
+      "Muzaffargarh",
+      "Rajanpur",
+      "Jhang",
+      "Khanewal",
+      "Okara",
+      "Vehari",
+      "Rahim Yar Khan",
+      "Kasur",
+      "Nankana Sahib",
+      "Hafizabad",
+      "Lahore",
+      "T.T.Singh"
+    ],
+    "forecast_vs_trend_flooded": 1.18,
+    "forecast_vs_trend_others": 1.69
+  }
+}

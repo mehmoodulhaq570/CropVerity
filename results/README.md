@@ -9,19 +9,19 @@ All runs on the same years, 2015-2025. Error = mean absolute % error per distric
 **Benchmark: run 02** (honest past-only testing). A new method counts as better only if it
 beats 02 on the check years 2021-2025, which must not be used to choose it.
 
-| | 01 Baseline | 02 Past only | 03 Best variant (v7) | 04 Unusual flag | 05 Flag-based ranges (B) | 06 Floods + green-up | 07 April update |
-|---|---|---|---|---|---|---|---|
-| Date | 2026-11-30 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 |
-| Testing | Leave one year out (also trains on later years) | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only, 15 April cut-off |
-| **XGBoost error 2015-2025** | **6.8%** | **7.7%** | **7.4%** | 7.7% (same model as 02) | 7.7% (same model) | 7.7% (no input chosen); v11 7.7% | 7.9% |
-| Error 2015-2020 | 8.3% | 9.2% | 8.4% (used to choose) | 9.2% | 9.2% | v11: 9.6% | 9.2% |
-| Error 2021-2025 (check) | 4.9% | 5.8% | 6.1% | 5.8% | 5.8% | v11: 5.5% | 6.5% |
-| Trend-only error 2015-2025 | 6.9% | 7.8% | 7.5% (Punjab-wide trend) | 7.8% | 7.8% | 7.8% | 7.8% |
-| 80% range coverage | 82% | 79% | 81% | 79% (green 82, amber 75, red 65) | 78% (green 80, amber 77, red 65) | flooded districts 69% (n = 13) | 80% |
-| Range width | 21% | 23% | 23% | 23% | 23% (green 22, amber 26, red 24) | flooded 21% | 24% |
-| Worst year | 2019 (12.9%) | 2015 (12.3%) | 2015 | 2015 | 2015 | 2015 | 2015 (13.1%) |
-| Realistic | No, has seen later years | Yes | Yes | Yes | Yes | Yes | Yes |
-| Verdict | Optimistic by about 1 point | Benchmark | No gain that holds (worse on 2021-2025) | Flag warns: coverage falls green 82 -> red 65; error 7.0 -> 9.1. Weak link to error size (rho 0.05) | Ranges do not fix red seasons: misses are shifts, not spread | Floods: 2015 flooded districts -17% vs -3% (p 0.06). Green-up late -> yield below forecast (p 0.0002), but not usable yet | No gain: worse on 2021-2025; 2019 only 11.5 -> 11.2% |
+| | 01 Baseline | 02 Past only | 03 Best variant (v7) | 04 Unusual flag | 05 Flag-based ranges (B) | 06 Floods + green-up | 07 April update | 08 Flood maps | 09 Sentinel-2 green-up |
+|---|---|---|---|---|---|---|---| --- | --- |
+| Date | 2026-11-30 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-04 | 2026-12-06 | 2026-12-06 |
+| Testing | Leave one year out (also trains on later years) | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only | Earlier years only, 15 April cut-off | Earlier years only | Earlier years only (signal test on 02 forecasts, 2019-2025) |
+| **XGBoost error 2015-2025** | **6.8%** | **7.7%** | **7.4%** | 7.7% (same model as 02) | 7.7% (same model) | 7.7% (no input chosen); v11 7.7% | 7.9% | 7.96% (+ extra water); flag 7.9% | 7.7% (same model as 02) |
+| Error 2015-2020 | 8.3% | 9.2% | 8.4% (used to choose) | 9.2% | 9.2% | v11: 9.6% | 9.2% | 9.5% (flag 9.4%) | 9.2% |
+| Error 2021-2025 (check) | 4.9% | 5.8% | 6.1% | 5.8% | 5.8% | v11: 5.5% | 6.5% | 6.1% (flag 6.0%) | correction 5.9% (MODIS on same rows 5.65%) |
+| Trend-only error 2015-2025 | 6.9% | 7.8% | 7.5% (Punjab-wide trend) | 7.8% | 7.8% | 7.8% | 7.8% | 7.8% | 7.8% |
+| 80% range coverage | 82% | 79% | 81% | 79% (green 82, amber 75, red 65) | 78% (green 80, amber 77, red 65) | flooded districts 69% (n = 13) | 80% | 78%; flooded districts 72% (n = 25) | 79% (same as 02) |
+| Range width | 21% | 23% | 23% | 23% | 23% (green 22, amber 26, red 24) | flooded 21% | 24% | 23% | 23% |
+| Worst year | 2019 (12.9%) | 2015 (12.3%) | 2015 | 2015 | 2015 | 2015 | 2015 (13.1%) | 2015 | 2015 |
+| Realistic | No, has seen later years | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Verdict | Optimistic by about 1 point | Benchmark | No gain that holds (worse on 2021-2025) | Flag warns: coverage falls green 82 -> red 65; error 7.0 -> 9.1. Weak link to error size (rho 0.05) | Ranges do not fix red seasons: misses are shifts, not spread | Floods: 2015 flooded districts -17% vs -3% (p 0.06). Green-up late -> yield below forecast (p 0.0002), but not usable yet | No gain: worse on 2021-2025; 2019 only 11.5 -> 11.2% | No gain as input. Maps match the flood list (major 3.5 vs 0.2 points) and cover all seasons; flooded districts 2.3 points lower within season (p 0.41) | No gain: agrees with MODIS (rho 0.73) but weaker link to error (rho -0.06 vs -0.13) |
 
 Run 01 on all years 2008-2025: error 7.0%, coverage 80%. Runs from 02 on start in 2015 because they need earlier years to train on.
 
@@ -45,7 +45,7 @@ Rule fixed in advance: pick the lowest XGBoost error on 2015-2020 with coverage 
 Made by `python -m src.models.select_variants`. All variants in `variants.csv`.
 
 | Variant | Error 2015-20 (choice) | Error 2021-25 (check) | Error 2015-25 | Coverage 2015-25 |
-|---|---|---|---|---|
+|---|---|---|---|---| --- | --- |
 | v0 baseline (= 02_past_only) | 9.2% | 5.8% | 7.7% | 79% |
 | v7 pooled trend + small XGBoost + half correction (chosen) | 8.4% | 6.1% | 7.4% | 81% |
 
@@ -75,3 +75,13 @@ Phase 12. Flood table `data/floods_district.csv` (2010, 2014, 2022, 2023, 2025 f
 - As model inputs (choose on 2015-2020, check on 2021-2025): green-up gap, flood flag, both: all worse than baseline. v11 (linear green-up correction) is worse on 2015-2020 (9.6%) but better on 2021-2025 (5.5% vs 5.8%), so not chosen; worth retesting as more seasons come in.
 - 2026: the model expects major-flooded districts 1.7 points lower against trend than the rest.
 - Files: `flood_effect.csv`, `variants.csv`, `summary.json`, `coverage_width_score_plus_flood.csv`, `flood_effect.png`.
+
+## 08_flood_maps
+Step B. Satellite flood water (MODIS MOD09A1, Aug-Sep) per district and monsoon, built in the cloud. See `08_flood_maps/README.md`.
+- Matches the hand-made list: extra cropland water 3.5 points for listed major floods, 0.2 for districts not listed.
+- Flooded districts (at least 2 points) 2.3 points lower against trend within the same season, 2011-2025 (p 0.41); the largest floods mostly -5 to -20%.
+- As model input: no gain (choose years 9.5% vs 9.2%). 2026: 15 districts flooded in 2025; forecast not lowered for them.
+
+## 09_sentinel2
+Step C. Green-up day from Sentinel-2 (HLS, 30 m) at 900 cropland points, 2017-2026. See `09_sentinel2/README.md`.
+- Agrees with MODIS green-up (rho 0.73), but a weaker link to forecast error on the same rows (rho -0.06 vs -0.13). No gain at district level.

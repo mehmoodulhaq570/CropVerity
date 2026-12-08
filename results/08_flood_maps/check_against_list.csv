@@ -1,0 +1,4 @@
+level,n,mean_excess,median_excess,share_flooded_sat
+major,24,3.52,2.03,50.00
+minor,24,2.72,0.80,41.67
+not on list,528,0.20,-0.01,5.68

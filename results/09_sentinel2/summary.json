@@ -1,0 +1,121 @@
+{
+  "agreement_day": {
+    "rho": 0.725,
+    "p": 2.9e-58,
+    "n": 350
+  },
+  "agreement_within_season": {
+    "rho": 0.677,
+    "p": 3e-48,
+    "n": 350
+  },
+  "mean_day_s2_minus_modis": 1.7,
+  "signal_2019_2025": {
+    "s2_gap_vs_error": {
+      "rho": -0.057,
+      "p": 0.38,
+      "n": 242
+    },
+    "modis_gap_vs_error": {
+      "rho": -0.125,
+      "p": 0.052,
+      "n": 242
+    },
+    "s2_within_season": {
+      "rho": 0.063,
+      "p": 0.33,
+      "n": 242
+    },
+    "modis_within_season": {
+      "rho": 0.043,
+      "p": 0.51,
+      "n": 242
+    }
+  },
+  "late_over_10_days": {
+    "gap_s2": {
+      "n_late": 11,
+      "yield_vs_forecast_late": 3.42,
+      "yield_vs_forecast_others": 2.05,
+      "coverage_late": 90.9
+    },
+    "gap_modis": {
+      "n_late": 2,
+      "yield_vs_forecast_late": -15.62,
+      "yield_vs_forecast_others": 2.26,
+      "coverage_late": 0.0
+    }
+  },
+  "correction_s2": {
+    "error_02_2021_2025": 5.85,
+    "error_corrected_2021_2025": 5.89,
+    "slope_per_day": [
+      0.0008,
+      -0.0,
+      0.0002,
+      -0.0009,
+      -0.0008
+    ]
+  },
+  "correction_modis_same_rows": {
+    "error_02_2021_2025": 5.85,
+    "error_corrected_2021_2025": 5.65,
+    "slope_per_day": [
+      -0.001,
+      -0.0001,
+      -0.0,
+      -0.0012,
+      -0.0013
+    ]
+  },
+  "rho_by_year": [
+    {
+      "year": 2019,
+      "n": 26.0,
+      "rho_s2": -0.284,
+      "rho_modis": -0.334
+    },
+    {
+      "year": 2020,
+      "n": 36.0,
+      "rho_s2": 0.084,
+      "rho_modis": 0.092
+    },
+    {
+      "year": 2021,
+      "n": 36.0,
+      "rho_s2": -0.03,
+      "rho_modis": 0.409
+    },
+    {
+      "year": 2022,
+      "n": 36.0,
+      "rho_s2": 0.086,
+      "rho_modis": -0.096
+    },
+    {
+      "year": 2023,
+      "n": 36.0,
+      "rho_s2": 0.323,
+      "rho_modis": 0.35
+    },
+    {
+      "year": 2024,
+      "n": 36.0,
+      "rho_s2": -0.043,
+      "rho_modis": -0.254
+    },
+    {
+      "year": 2025,
+      "n": 36.0,
+      "rho_s2": 0.189,
+      "rho_modis": -0.175
+    }
+  ],
+  "2026": {
+    "mean_gap_days": -6.3,
+    "late_districts": [
+      "Lahore"
+    ]
+  }
+}

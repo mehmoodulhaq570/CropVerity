@@ -36,3 +36,5 @@
 - Unusual-season flag (green/amber/red), flag-based ranges, flood table (`data/floods_district.csv`) and NDVI green-up day (`src/features/greenup.py`); analysis in `python -m src.models.shocks`, results in `results/04_unusual_flag/`, `05_adaptive_ranges/`, `06_floods_greenup/`.
 - Each results folder has its own README (what changed from the previous run).
 - April update (15 April forecast): April rain and temperature download (`src/download/april.py`, temperature from the Open-Meteo ERA5-Land archive), features (`src/features/april.py`), past-only test (`src/models/april.py`). No gain over the 31 March forecast (`results/07_april_update/`).
+- Satellite flood maps (MODIS MOD09A1) per district and monsoon, built in the cloud (`appeears-to-drive` workflow, `src/features/flood.py`); test as damage signal and model input (`src/models/flood_maps.py`, `results/08_flood_maps/`). No gain as input.
+- Sentinel-2 (HLS) green-up day at 900 cropland points (`src/features/greenup_s2.py`), compared with MODIS (`src/models/sentinel2.py`, `results/09_sentinel2/`). No gain at district level.
