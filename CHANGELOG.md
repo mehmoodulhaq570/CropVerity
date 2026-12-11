@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- README rewritten for outside readers: purpose, results at a glance, unusual-season flag, list of all runs, roadmap, citation.
 - Project structure, README, plan and MIT licence.
 - Raw data now stored in `data/raw/` by default. Set `CROP_DATA_DIR` to change it.
 - Download script: curl fallback now fails on HTTP errors instead of saving an error page.
