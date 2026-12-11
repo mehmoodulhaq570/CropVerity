@@ -22,7 +22,7 @@ data/processed/*
 # forecast-season features (e.g. forecast_2026/)
 !data/processed/forecast_*/
 .env
-.claude/settings.local.json
+.claude/
 
 # local backups (not tracked)
 data/backup/
