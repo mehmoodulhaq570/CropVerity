@@ -120,7 +120,7 @@ The flag works as a warning: red seasons are clearly less reliable. It does not 
 ### 2026 forecast, made before the official numbers
 
 > [!NOTE]
-> **Forecast first, official numbers later.** The 2026 forecast was made on 2 December 2026 and committed to this repo on **4 December 2026** (commit `28fb199`), before Punjab published its 2026 district yields. The commit date is the public record. It will be scored against the official figures when they appear, whether it does well or not.
+> **Forecast first, official numbers later.** The 2026 forecast was made on 2 December 2026 and committed to this repo on **4 December 2026** (commit `427fca7`), before Punjab published its 2026 district yields. The commit date is the public record. It will be scored against the official figures when they appear, whether it does well or not.
 
 | | t/ha |
 |---|---|

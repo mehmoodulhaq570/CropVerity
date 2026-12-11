@@ -1,6 +1,6 @@
 # 02 Past only (benchmark)
 
-Date: 2026-12-04. Phase 9. Commit 992af45.
+Date: 2026-12-04. Phase 9. Commit 88fd685.
 
 ## What it is
 The same model as 01, tested the honest way: each season is forecast using only the seasons before it, as a real forecaster would. **This is the benchmark every later method must beat.**

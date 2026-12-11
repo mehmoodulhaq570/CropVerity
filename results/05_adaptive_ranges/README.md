@@ -1,6 +1,6 @@
 # 05 Flag-based ranges
 
-Date: 2026-12-04. Phase 11. Commit 90f652b.
+Date: 2026-12-04. Phase 11. Commit 7dfe502.
 
 ## What it is
 Ranges that get wider when the season is flagged as unusual (04), so they still hold in odd seasons.

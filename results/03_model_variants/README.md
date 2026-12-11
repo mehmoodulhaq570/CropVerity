@@ -1,6 +1,6 @@
 # 03 Model variants
 
-Date: 2026-12-04. Phase 13 (done early). Commit 6d882c5.
+Date: 2026-12-04. Phase 13 (done early). Commit 9921de5.
 
 ## What it is
 Eight small changes to the model, tested past-only like 02, to see if any beats the benchmark.

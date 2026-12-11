@@ -1,6 +1,6 @@
 # 06 Floods and green-up
 
-Date: 2026-12-04. Phase 12. Commit 90f652b.
+Date: 2026-12-04. Phase 12. Commit 7dfe502.
 
 ## What it is
 Two kinds of damage the weather and NDVI inputs do not show: floods in the monsoon before the wheat season, and late sowing.

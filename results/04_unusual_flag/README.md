@@ -1,6 +1,6 @@
 # 04 Unusual-season flag
 
-Date: 2026-12-04. Phase 10. Commit 90f652b.
+Date: 2026-12-04. Phase 10. Commit 7dfe502.
 
 ## What it is
 A traffic light for each district-season: green = normal, amber = somewhat unusual, red = very unusual. It tells the user when the forecast is less reliable.

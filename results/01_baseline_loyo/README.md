@@ -1,6 +1,6 @@
 # 01 Baseline (leave one year out)
 
-Date: 2026-11-30 (2026 forecast added 2026-12-02). Phases 6-8. Commits e4d552d, 22a5dfc, 28fb199.
+Date: 2026-11-30 (2026 forecast added 2026-12-02). Phases 6-8. Commits 247a818, 2a9178c, 427fca7.
 
 ## What it is
 The first baseline. District wheat yield (t/ha) for 36 Punjab districts, 2008-2025.
