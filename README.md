@@ -2,9 +2,11 @@
 
 <img src="docs/logo.svg" alt="Logo: wheat ear with an uncertainty range" width="120">
 
-# Open wheat yield estimates for Punjab, Pakistan
+# CropVerity
 
-**An independent, open second opinion on district wheat yields,<br>with honest uncertainty ranges and a warning when a season is unusual.**
+### Open wheat yield estimates for Punjab, Pakistan
+
+An independent, open second opinion on district wheat yields,<br>with honest uncertainty ranges and a warning when a season is unusual.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
@@ -246,6 +248,6 @@ Code is released under the [MIT Licence](LICENSE). Data keeps the licence of its
 
 If you use this work, please cite:
 
-> Mehmood Ul Haq (2026). *Open wheat yield estimates for Punjab, Pakistan*. 14labs. https://github.com/mehmoodulhaq570/crop-yield-baseline
+> Mehmood Ul Haq (2026). *CropVerity: open wheat yield estimates for Punjab, Pakistan*. 14labs. https://github.com/mehmoodulhaq570/CropVerity
 
-Questions, corrections and field reports are welcome: please [open an issue](https://github.com/mehmoodulhaq570/crop-yield-baseline/issues).
+Questions, corrections and field reports are welcome: please [open an issue](https://github.com/mehmoodulhaq570/CropVerity/issues).
