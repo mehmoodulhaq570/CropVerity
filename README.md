@@ -13,9 +13,20 @@ An independent, open second opinion on district wheat yields,<br>with honest unc
 ![Status: working prototype](https://img.shields.io/badge/status-working%20prototype-orange.svg)
 ![Coverage: 36 districts, 2008–2026](https://img.shields.io/badge/coverage-36%20districts%2C%202008--2026-green.svg)
 
-[Why](#why-this-exists) · [Results](#results) · [2026 forecast](#2026-forecast-made-before-the-official-numbers) · [Roadmap](#roadmap) · [Reproduce](#reproduce-it) · [Data](#data-sources)
+[Why](#why-this-exists) · [Results](#results) · [2026 forecast](#2026-forecast-made-before-the-official-numbers) · [Roadmap](#roadmap) · [Get involved](#get-involved) · [Reproduce](#reproduce-it) · [Data](#data-sources)
 
 By [Mehmood Ul Haq](https://github.com/mehmoodulhaq570) · 14labs, Lahore
+
+<br>
+
+<table>
+  <tr>
+    <td align="center" width="150"><h2>36</h2>districts of Punjab</td>
+    <td align="center" width="150"><h2>18</h2>seasons tested<br>(2008–2025)</td>
+    <td align="center" width="150"><h2>7.7%</h2>honest error<br>per district</td>
+    <td align="center" width="150"><h2>79%</h2>of true yields<br>inside the 80% range</td>
+  </tr>
+</table>
 
 </div>
 
@@ -32,6 +43,9 @@ This project builds that independent check. From open satellite and weather data
 - **a public record of where it failed**, year by year.
 
 Everything is open: code, processed data, results and the full test history. Anyone can rerun it and get the same numbers.
+
+> [!IMPORTANT]
+> CropVerity does not replace official statistics, and it does not claim they are wrong. It gives a second, independent number with an honest range, so that differences can be seen, asked about and checked.
 
 ## At a glance
 
@@ -57,6 +71,12 @@ flowchart LR
     B -->|compare with<br/>past seasons| E[Unusual-season<br/>flag]
     D --> F[Open district<br/>table]
     E --> F
+    classDef data fill:#eef5f0,stroke:#1f5f3a,color:#1b2a22
+    classDef model fill:#1f5f3a,stroke:#1f5f3a,color:#ffffff
+    classDef out fill:#f6e3b0,stroke:#e8b23a,color:#1b2a22
+    class A,B data
+    class C model
+    class D,E,F out
 ```
 
 1. Download open data and keep only cropland pixels in each district.
@@ -99,7 +119,8 @@ The flag works as a warning: red seasons are clearly less reliable. It does not 
 
 ### 2026 forecast, made before the official numbers
 
-The 2026 forecast was made on 2 December 2026 and committed to this repo on **4 December 2026** (commit `28fb199`), before Punjab published its 2026 district yields. The commit date is the public record. It will be scored against the official figures when they appear.
+> [!NOTE]
+> **Forecast first, official numbers later.** The 2026 forecast was made on 2 December 2026 and committed to this repo on **4 December 2026** (commit `28fb199`), before Punjab published its 2026 district yields. The commit date is the public record. It will be scored against the official figures when they appear, whether it does well or not.
 
 | | t/ha |
 |---|---|
@@ -140,6 +161,17 @@ A forecast about farmers is not enough. It has to be useful to them. We have sta
 | Next | Public district dashboard and an Urdu summary for each season |
 | Later | Rice and cotton; damage estimates after floods |
 | Later | A method that other data-poor regions can reuse |
+
+## Get involved
+
+| If you are | You can help by |
+|---|---|
+| A farmer group or NGO in Punjab | Sharing field reports of yield or damage, so estimates can be checked on the ground |
+| A researcher | Testing new inputs or methods against the benchmark (run 02); every result, good or bad, gets its own run folder |
+| A journalist or policy worker | Using the district tables and ranges, and asking about any number that looks wrong |
+| A developer | Helping with the public dashboard and Urdu summaries |
+
+Open an [issue](https://github.com/mehmoodulhaq570/CropVerity/issues) to start a conversation.
 
 ## Reproduce it
 

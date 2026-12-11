@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 - Project renamed CropVerity (GitHub repo and README).
+- README: key numbers strip, note that CropVerity does not replace official statistics, coloured diagram, "Get involved" section.
 - README rewritten for outside readers, with a centered header, logo and section links: purpose, results at a glance, unusual-season flag, list of all runs, roadmap, citation.
 - Project structure, README, plan and MIT licence.
 - Raw data now stored in `data/raw/` by default. Set `CROP_DATA_DIR` to change it.
