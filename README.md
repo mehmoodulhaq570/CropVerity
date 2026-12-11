@@ -1,13 +1,21 @@
+<div align="center">
+
+<img src="docs/logo.svg" alt="Logo: wheat ear with an uncertainty range" width="120">
+
 # Open wheat yield estimates for Punjab, Pakistan
 
-**An independent, open second opinion on district wheat yields, with honest uncertainty ranges and a warning when a season is unusual.**
+**An independent, open second opinion on district wheat yields,<br>with honest uncertainty ranges and a warning when a season is unusual.**
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
 ![Status: working prototype](https://img.shields.io/badge/status-working%20prototype-orange.svg)
 ![Coverage: 36 districts, 2008–2026](https://img.shields.io/badge/coverage-36%20districts%2C%202008--2026-green.svg)
 
-By [Mehmood Ul Haq](https://github.com/mehmoodulhaq570), 14labs, Lahore.
+[Why](#why-this-exists) · [Results](#results) · [2026 forecast](#2026-forecast-made-before-the-official-numbers) · [Roadmap](#roadmap) · [Reproduce](#reproduce-it) · [Data](#data-sources)
+
+By [Mehmood Ul Haq](https://github.com/mehmoodulhaq570) · 14labs, Lahore
+
+</div>
 
 ---
 
